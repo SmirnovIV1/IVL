@@ -136,7 +136,7 @@ td .n,.sv .n{display:block;color:var(--red);font-size:14px;margin-top:3px}
 .agrp{font-weight:700;margin:18px 0 6px;font-size:15px}.al{border-top:1px solid var(--line);padding:8px 0}.al summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline}.al summary::-webkit-details-marker{display:none}
 .al p{margin:6px 0 4px 46px;color:var(--mut)}.al ol{margin:4px 0 4px 64px;padding:0}.al li{margin:2px 0}
 .ap{display:inline-block;min-width:36px;text-align:center;font-weight:800;font-size:13px;border-radius:5px;padding:1px 4px;flex:none}.ap.p3{background:var(--red);color:#fff}.ap.p2{background:var(--amber);color:#111}.ap.p1{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.alnone{color:var(--mut);margin-top:8px}.hit .ap{margin-right:4px}.hx summary{cursor:pointer;list-style:none}.hx summary::-webkit-details-marker{display:none}.hx summary h3{display:inline}.hx summary h3::after{content:' ▸';color:var(--mut);font-weight:400}.hx[open] summary h3::after{content:' ▾'}.hx{margin:18px 0}.foot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:14px}.foot details{flex:1 1 260px}.foot summary{cursor:pointer;color:var(--mut);padding:4px 0}.foot summary:hover{color:var(--ink)}.chk ul{margin:4px 0 6px;padding-left:18px}.chk li{margin:4px 0}.chk .ck{color:var(--mut)}.n0{color:var(--mut);font-size:13px;margin:4px 0}.rept{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);margin:4px 0 6px;box-sizing:border-box}.al.hlx{background:color-mix(in srgb,var(--amber) 20%,transparent);border-radius:6px}.chip.dim{opacity:.45}.chip.dim[aria-pressed=true]{opacity:.75}.agf{margin:2px 0 6px}.alarms{margin-top:18px}.alink{margin-left:0}
+.alnone{color:var(--mut);margin-top:8px}.hit .ap{margin-right:4px}.hx summary{cursor:pointer;list-style:none}.hx summary::-webkit-details-marker{display:none}.hx summary h3{display:inline}.hx summary h3::after{content:' ▸';color:var(--mut);font-weight:400}.hx[open] summary h3::after{content:' ▾'}.hx{margin:18px 0}.foot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:14px}.foot details{flex:1 1 260px}.foot summary{cursor:pointer;color:var(--mut);padding:4px 0}.foot summary:hover{color:var(--ink)}.chk ul{margin:4px 0 6px;padding-left:18px}.chk li{margin:4px 0}.chk .ck{color:var(--mut)}.n0{color:var(--mut);font-size:13px;margin:4px 0}.repph .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.repph .th{position:relative}.repph img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.repph .thx{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:15px;line-height:1;padding:0}.rep label.chip{cursor:pointer}.chk .chs{margin-top:6px;font-size:14px;padding:5px 10px;min-height:0}.rept{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);margin:4px 0 6px;box-sizing:border-box}.al.hlx{background:color-mix(in srgb,var(--amber) 20%,transparent);border-radius:6px}.chip.dim{opacity:.45}.chip.dim[aria-pressed=true]{opacity:.75}.agf{margin:2px 0 6px}.alarms{margin-top:18px}.alink{margin-left:0}
 .mlvl,.dtier{font-size:14px;margin-top:8px;color:var(--mut)}.mlvl b,.dtier b{color:var(--ink)}
 .dtier summary{cursor:pointer;list-style:none}.dtier summary::-webkit-details-marker{display:none}.dtier summary u{color:var(--blue);text-decoration:underline;font-size:13px}
 .dtier ul{margin:6px 0 0 18px;padding:0}.dtier p{margin:6px 0 0;font-size:13px}
@@ -379,13 +379,14 @@ function viewDev() {
       <h3>Настройки</h3>${setTable(m.set)}
       <h3>Аналоги на других аппаратах</h3>${analogs(t, self)}
       ${p ? `<button class="chip" data-cmpfrom="1" style="margin-top:12px">Сравнить с другим режимом →</button>` : ''}
-      <div class="foot">${checkBox(checksFor(d, ['cls', 'ru'], m))}${reportBox(`${MERGED[d.id] || d.name} · ${m.en} · ${t || 'без кода'} · ${APP_VER}`)}</div>
+      <div class="foot">${checkBox(checksFor(d, ['cls', 'ru'], m), m)}${reportBox(`${MERGED[d.id] || d.name} · ${m.en} · ${t || 'без кода'} · ${APP_VER}`)}</div>
       <div class="src">Источник: ${esc(d.sw)}, ${esc(m.src)}.${d.note ? ' ' + esc(d.note) : ''} Классификация — Fajardo-Campoverdi A. и др. Update of the taxonomy of mechanical ventilation modes. Med Intensiva 2025.</div>
     </article>
   </div>`;
 }
 const alOf = x => ALARMS[x.id] || ALARMS[HIDE[x.id]];
 const CHANGES = [
+  ['1.21', 'фото в «Нашли ошибку?»; у каждого пункта сверки — какое фото нужно и кнопка «Ответить с фото»; исправлена плашка «Обновить» в офлайн-версии'],
   ['1.20', 'поиск тревог из общей строки; «Нашли ошибку?» и «Сверить на аппарате» внизу режимов и тревог; этот список изменений'],
   ['1.19', 'живой симулятор с ползунками, монитором и петлями'],
   ['1.18', 'тренажёр для ординаторов'],
@@ -397,14 +398,21 @@ const CHANGES = [
   ['1.4–1.7', 'транспортные и неонатальные аппараты, ВЧО в симуляторе'],
   ['1.0', 'выбор «тип → марка → модель», класс аппарата и сложность режима'],
 ];
-const APP_VER = 'v1.20', REPO = 'https://github.com/SmirnovIV1/IVL';
+const APP_VER = 'v1.21', REPO = 'https://github.com/SmirnovIV1/IVL';
 function checksFor(d, kinds, m) { const ids = [d.id, HIDE[d.id]].filter(Boolean); return CHECKS.filter(c => ids.includes(c.dev) && kinds.includes(c.k) && (!c.m || (m && c.m.test(m.en)))); }
-function checkBox(list) {
+function photoHint(c, m) {
+  if (c.photo) return c.photo;
+  if (c.k === 'al') return 'сообщение тревоги на экране или список тревог в меню (журнал тревог)';
+  if (c.k === 'ru') return m ? `экран настроек (режим ${m.en}) целиком, чтобы читались все подписи кнопок и параметров` : 'экраны настроек основных режимов целиком, чтобы читались все подписи кнопок и параметров';
+  if (c.test) return `экран с кривой давления и цифрами (Рпик, ПДКВ) во время проверки${m ? `; режим ${m.en}` : ''}, видны выставленные настройки`;
+  return m ? `экран настроек (режим ${m.en}) с выставленными значениями` : 'экран выбора режимов и экраны настроек каждого режима';
+}
+function checkBox(list, m) {
   if (!list.length) return '';
-  return `<details class="chk"><summary>Сверить на аппарате (${list.length})</summary><ul>${list.map(c => `<li><span class="ck">${esc(CHECK_K[c.k])}:</span> ${esc(c.t)}${c.test ? `<br><i>Как проверить:</i> ${esc(c.test)}` : ''}</li>`).join('')}</ul><p class="n0">Проверили? Напишите через «Нашли ошибку?» — что показал аппарат.</p></details>`;
+  return `<details class="chk"><summary>Сверить на аппарате (${list.length})</summary><ul>${list.map(c => `<li><span class="ck">${esc(CHECK_K[c.k])}:</span> ${esc(c.t)}${c.test ? `<br><i>Как проверить:</i> ${esc(c.test)}` : ''}<br><i>Какое фото нужно:</i> ${esc(photoHint(c, m))}.<br><button class="chip chs" data-chkrep="${esc('Сверка: ' + c.t + '\nЧто показал аппарат: ')}">Ответить с фото</button></li>`).join('')}</ul></details>`;
 }
 function reportBox(ctx) {
-  return `<details class="rep"><summary>Нашли ошибку?</summary><p class="n0">Опишите, что не так — например, что показывает экран аппарата. Будет указано: ${esc(ctx)}.</p><textarea class="rept" rows="3" placeholder="Что не так…"></textarea><div class="chips"><button class="chip" data-rep="gh" data-ctx="${esc(ctx)}">Отправить через GitHub</button>${navigator.share ? `<button class="chip" data-rep="share" data-ctx="${esc(ctx)}">Поделиться…</button>` : ''}<button class="chip" data-rep="copy" data-ctx="${esc(ctx)}">Скопировать текст</button></div></details>`;
+  return `<details class="rep"><summary>Нашли ошибку?</summary><p class="n0">Опишите, что не так, и по возможности приложите фото экрана аппарата с настройками этого режима. Будет указано: ${esc(ctx)}.</p><textarea class="rept" rows="3" placeholder="Что не так…"></textarea><div class="repph"></div><div class="chips"><label class="chip">Прикрепить фото<input type="file" accept="image/*" multiple hidden data-repfile></label><button class="chip" data-rep="gh" data-ctx="${esc(ctx)}">Отправить через GitHub</button>${navigator.share ? `<button class="chip" data-rep="share" data-ctx="${esc(ctx)}">Поделиться…</button>` : ''}<button class="chip" data-rep="copy" data-ctx="${esc(ctx)}">Скопировать текст</button></div></details>`;
 }
 function pickerHtml(d, vis, mark) {
   const kinds = Object.keys(KINDS).filter(k => vis.some(x => x.kind === k));
@@ -562,8 +570,8 @@ function viewHelp() {
   <h3>Офлайн-версия для iPhone</h3>
   <p>Ссылка на claude.ai без сети не открывается. Для работы в операционной без сети есть офлайн-версия: тот же справочник, выложенный на обычный сайт (например, бесплатный GitHub Pages) и установленный на экран «Домой».</p>
   <ul class="tips"><li>Откройте адрес офлайн-версии в Safari при наличии сети.</li><li>Поделиться → «На экран „Домой“» → Добавить.</li><li>Запустите с иконки один раз при наличии сети — приложение сохранится в памяти телефона и дальше работает без сети.</li><li>Когда выходит новая версия, при запуске с сетью внизу появится кнопка «Обновить».</li></ul>
-  <p class="empty"><span id="pwa-ver">офлайн-версия e142ac2ac5</span></p>
-  <details class="hx"><summary><h3>Что сверить у постели (${CHECKS.length})</h3></summary><p>Места, где класс режима, русская подпись или тревога выведены по описанию в руководстве, а не прямо из него. Те же пункты — свёрнуто внизу карточки режима и раздела тревог. Проверили на аппарате — напишите через «Нашли ошибку?».</p>${[...new Set(CHECKS.map(c => c.dev))].map(id => { const d = devById(id); if (!d) return ''; return `<div class="dr"><b>${esc(MERGED[id] || d.name)}</b><span>${CHECKS.filter(c => c.dev === id).map(c => `<i>${esc(CHECK_K[c.k])}:</i> ${esc(c.t)}${c.test ? ` <i>Проверка:</i> ${esc(c.test)}` : ''}`).join('<br>')}</span></div>`; }).join('')}</details>
+  <p class="empty"><span id="pwa-ver">офлайн-версия 68ee3f254c</span></p>
+  <details class="hx"><summary><h3>Что сверить у постели (${CHECKS.length})</h3></summary><p>Места, где класс режима, русская подпись или тревога выведены по описанию в руководстве, а не прямо из него. Те же пункты — свёрнуто внизу карточки режима и раздела тревог. Проверили на аппарате — напишите через «Нашли ошибку?».</p>${[...new Set(CHECKS.map(c => c.dev))].map(id => { const d = devById(id); if (!d) return ''; return `<div class="dr"><b>${esc(MERGED[id] || d.name)}</b><span>${CHECKS.filter(c => c.dev === id).map(c => `<i>${esc(CHECK_K[c.k])}:</i> ${esc(c.t)}${c.test ? ` <i>Проверка:</i> ${esc(c.test)}` : ''} <i>Фото:</i> ${esc(photoHint(c, c.m ? {en: c.m.source.split('|')[0].replace(/[\\^$()]/g, '')} : null))}.`).join('<br>')}</span></div>`; }).join('')}</details>
   <details class="hx"><summary><h3>Что нового</h3></summary><ul class="tips">${CHANGES.map(([v, t]) => `<li><b>${esc(v)}</b> — ${esc(t)}</li>`).join('')}</ul></details>
   <h3>Источники</h3><ul class="tips">
     <li>Fajardo-Campoverdi A., Mireles-Cabodevila E., Medina A. и др. Update of the taxonomy of mechanical ventilation modes. Medicina Intensiva, 2025. doi:10.1016/j.medine.2025.502211.</li>
@@ -1162,10 +1170,21 @@ document.getElementById('tabs').addEventListener('click', e => { const b = e.tar
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.agf != null) { const sec = b.closest('.alarms'); sec.dataset.ag = b.dataset.agf; sec.querySelectorAll('[data-agf]').forEach(x => x.setAttribute('aria-pressed', x === b)); alFilter(sec); return; }
+  if (b.dataset.repdel != null) {
+    const box = b.closest('.rep'), inp = box.querySelector('[data-repfile]');
+    box._files.splice(+b.dataset.repdel, 1); const dt = new DataTransfer(); inp.files = dt.files; inp.dispatchEvent(new Event('change', {bubbles: true}));
+    return;
+  }
+  if (b.dataset.chkrep != null) {
+    const foot = b.closest('.foot'), rp = foot && foot.querySelector('.rep'); if (!rp) return;
+    rp.open = true; const ta = rp.querySelector('.rept'); ta.value = b.dataset.chkrep; rp.querySelector('[data-repfile]').click();
+    setTimeout(() => { rp.scrollIntoView({block: 'center', behavior: 'smooth'}); ta.focus({preventScroll: true}); ta.setSelectionRange(ta.value.length, ta.value.length); }, 50);
+    return;
+  }
   if (b.dataset.rep) {
     const box = b.closest('.rep'), txt = box.querySelector('.rept').value.trim(), ctx = b.dataset.ctx, body = (txt || '(опишите ошибку)') + '\n\n— ' + ctx;
     if (b.dataset.rep === 'gh') { const a = document.createElement('a'); a.href = `${REPO}/issues/new?title=${encodeURIComponent('Ошибка: ' + ctx)}&body=${encodeURIComponent(body)}`; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
-    else if (b.dataset.rep === 'share') { navigator.share({title: 'Режимы ИВЛ — ошибка', text: body}).catch(() => {}); }
+    else if (b.dataset.rep === 'share') { const files = box._files || [], d = {title: 'Режимы ИВЛ — ошибка', text: body}; if (files.length && navigator.canShare && navigator.canShare({files})) d.files = files; navigator.share(d).catch(() => {}); }
     else { const done = () => { b.textContent = 'Скопировано'; setTimeout(() => { b.textContent = 'Скопировать текст'; }, 1500); }; (navigator.clipboard ? navigator.clipboard.writeText(body).then(done) : Promise.reject()).catch(() => { box.querySelector('.rept').value = body; box.querySelector('.rept').select(); }); }
     return;
   }
@@ -1232,6 +1251,14 @@ app.addEventListener('input', e => {
   lvOut();
 });
 app.addEventListener('change', e => {
+  const pf = e.target.closest('[data-repfile]');
+  if (pf) {
+    const box = pf.closest('.rep'), ph = box.querySelector('.repph');
+    box._files = [...(box._files || []), ...pf.files].slice(0, 6); pf.value = '';
+    const n = box._files.length, sh = navigator.share && navigator.canShare && navigator.canShare({files: box._files});
+    ph.innerHTML = n ? `<div class="thumbs">${box._files.map((f, i) => `<span class="th"><img src="${URL.createObjectURL(f)}" alt=""><button type="button" class="thx" data-repdel="${i}" aria-label="Убрать">×</button></span>`).join('')}</div><p class="n0">${sh ? 'Фото уйдут через «Поделиться…» (почта, Telegram и т. п.).' : 'Отправить фото отсюда браузер не умеет.'} На GitHub текст подставится сам, а фото добавьте на открывшейся странице кнопкой вложения под полем текста.</p>` : '';
+    return;
+  }
   if (e.target.dataset.my) { const id = e.target.dataset.my; st.my = e.target.checked ? [...new Set([...st.my, id])] : st.my.filter(x => x !== id); st.myOn = true; save('my', st.my); save('myOn', true); IDX = null; render(); return; }
   if (e.target.dataset.cs) { const [k, f] = e.target.dataset.cs.split('|'); st.cmp[k][f] = e.target.value; if (f === 'dev') st.cmp[k].mode = null; st.cmp[k].on = {}; render(); return; }
   if (e.target.dataset.copt) { const [k, o] = e.target.dataset.copt.split('|'); const on = st.cmp[k].on; on[o] = e.target.checked; const def = OPTIONS[o]; if (on[o] && def.requires) on[def.requires] = true; if (on[o] && def.implies) on[def.implies] = true; if (on[o] && def.excl) def.excl.forEach(x => { on[x] = false; }); if (!on[o]) Object.entries(OPTIONS).forEach(([x, v]) => { if (v.requires === o || v.implies === o) on[x] = false; }); render(); return; }
@@ -1251,16 +1278,20 @@ app.addEventListener('change', e => {
 render();
 }
 </script>
-<div id="upd" hidden style="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)">Есть новая версия<button style="font:inherit;font-weight:700;border:0;border-radius:7px;padding:8px 12px;min-height:40px;background:var(--red);color:#fff" onclick="location.reload()">Обновить</button><button aria-label="Закрыть" style="font:inherit;font-size:20px;line-height:1;border:0;background:none;color:inherit;min-width:40px;min-height:40px" onclick="document.getElementById('upd').hidden=true">×</button></div>
+<div id="upd" hidden style="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)">Есть новая версия<button style="font:inherit;font-weight:700;border:0;border-radius:7px;padding:8px 12px;min-height:40px;background:var(--red);color:#fff" onclick="try{sessionStorage.setItem('ivl-upd',window.__ivlNew||'')}catch(x){};location.reload()">Обновить</button><button aria-label="Закрыть" style="font:inherit;font-size:20px;line-height:1;border:0;background:none;color:inherit;min-width:40px;min-height:40px" onclick="document.getElementById('upd').hidden=true">×</button></div>
 <script>
 // офлайн: service worker кэширует приложение после первого открытия.
 // Плашка «Обновить» — только если новый service worker другой версии, чем загруженная страница.
 if ('serviceWorker' in navigator) {
-  const PAGE_VER = 'ivl-e142ac2ac5';
-  navigator.serviceWorker.register('sw.js').then(r => { r.update(); }).catch(() => {});
+  const PAGE_VER = 'ivl-68ee3f254c';
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => { r.update(); }).catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => {
-    if (e.data && e.data.ver && e.data.ver !== PAGE_VER) document.getElementById('upd').hidden = false;
+    const v = e.data && e.data.ver; if (!v || v === PAGE_VER) return;
+    let tried = null; try { tried = sessionStorage.getItem('ivl-upd'); } catch (x) {}
+    if (tried === v) return; // уже обновляли на эту версию — не зацикливаемся
+    window.__ivlNew = v; document.getElementById('upd').hidden = false;
   });
+  navigator.serviceWorker.ready.then(r => { const c = navigator.serviceWorker.controller || r.active; if (c) c.postMessage('ver'); });
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     const c = navigator.serviceWorker.controller; if (c) c.postMessage('ver');
   });

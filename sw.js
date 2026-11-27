@@ -1,8 +1,14 @@
 // Режимы ИВЛ — service worker. Версия меняется при каждой сборке.
-const VER = 'ivl-e142ac2ac5';
+const VER = 'ivl-68ee3f254c';
 const CORE = ["./", "./index.html", "./data.js", "./ge.js", "./more.js", "./ge2.js", "./medtronic.js", "./hamilton.js", "./draeger.js", "./mindray.js", "./maquet.js", "./transport.js", "./neo.js", "./neo2.js", "./alarms.js", "./checks.js", "./tiers.js", "./tools.js", "./sim.js", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VER).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
+  // ?v= обходит кэш CDN GitHub Pages (до 10 мин); страница должна быть той же сборки, иначе установка откладывается
+  e.waitUntil(caches.open(VER).then(c => Promise.all(CORE.map(async u => {
+    const res = await fetch(new Request(u + (u.includes('?') ? '&' : '?') + 'v=' + VER, {cache: 'reload'}));
+    if (!res.ok) throw new Error(u + ' ' + res.status);
+    if (u === './' || u === './index.html') { const t = await res.clone().text(); if (!t.includes("'" + VER + "'")) throw new Error('stale ' + u); }
+    await c.put(u, res);
+  }))).catch(err => { caches.delete(VER); throw err; }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ivl-') && k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
