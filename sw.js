@@ -1,12 +1,13 @@
 // Режимы ИВЛ — service worker. Версия меняется при каждой сборке.
-const VER = 'ivl-465ab4b16f';
-const CORE = ["./", "./index.html", "./data.js", "./ge.js", "./more.js", "./ge2.js", "./medtronic.js", "./hamilton.js", "./draeger.js", "./mindray.js", "./maquet.js", "./transport.js", "./neo.js", "./neo2.js", "./tiers.js", "./tools.js", "./sim.js", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
+const VER = 'ivl-e142ac2ac5';
+const CORE = ["./", "./index.html", "./data.js", "./ge.js", "./more.js", "./ge2.js", "./medtronic.js", "./hamilton.js", "./draeger.js", "./mindray.js", "./maquet.js", "./transport.js", "./neo.js", "./neo2.js", "./alarms.js", "./checks.js", "./tiers.js", "./tools.js", "./sim.js", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ivl-') && k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+self.addEventListener('message', e => { if (e.data === 'ver' && e.source) e.source.postMessage({ver: VER}); });
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;

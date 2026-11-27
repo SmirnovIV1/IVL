@@ -53,7 +53,7 @@ const SIM = (() => {
     const rate = s.rate || 15, P = 60 / rate, Ti = s.ti || 1.0, VtT = s.vt || 0.5;
     const dP = s.dp || 15, PS = s.ps ?? 9, ets = s.ets ?? 0.25, rise = s.rise ?? 0.15, Pmax = s.pmax || 25;
     const thr = s.trigThr ?? 0.5, refr = s.refr ?? 0.35, psMax = s.psMax || 2.4;
-    const Phigh = 20, Plow = 5, thigh = s.thighX || (s.aprv ? 4.2 : 2.0), tlow = s.tlowX || (s.aprv ? 0.6 : 2.6);
+    const Phigh = s.phigh ?? 20, Plow = s.plow ?? 5, thigh = s.thighX || (s.aprv ? 4.2 : 2.0), tlow = s.tlowX || (s.aprv ? 0.6 : 2.6);
     // попытки пациента: {t, a — амплитуда Pmus, d — длительность}
     const Tm = s.effDur || 0.9, amps = s.effAmps || [s.effAmp || 6];
     const efforts = [];
@@ -76,13 +76,16 @@ const SIM = (() => {
     const RV = 3, RVmax = 2;
     const level = (L, pm, V, C) => { const f = (L + pm - (PEEP + V / C)) / (R + RV); const d = Math.max(-RVmax, Math.min(RVmax, -RV * f)); const paw = L + d; return [paw, (paw + pm - (PEEP + V / C)) / R]; };
 
+    // Триггер: пока аппарат не начал вдох, пациент тянет газ из закрытого контура (поток смещения мал) — Paw проседает ниже PEEP, поток вдоха уже идёт. Вдох аппарата начинается с задержкой ~0,1 с после срабатывания триггера.
+    const RT = s.trigR ?? 18, TD = s.trigDelay ?? 0.1;
+    let pend = null, lastPaw = PEEP;
     let V = 0, br = null, tExp = 0, tNextMand = s.t0Mand ?? 0.3, tLastBreath = -10, Pa = 10, PSa = 8, firstA = true;
     const out = {t: [], p: [], f: [], v: [], pm: [], ph: [], breaths: [], efforts, peep: PEEP, pmax: s.dual ? Pmax : null, bi: s.bi};
 
     const start = (t, kind, cls, trig) => {
       const b0 = base(t);
       if (s.stiffAt != null && t >= s.stiffAt) Ccur = (s.C || 0.05) / 2;
-      br = {kind, cls, trig, t0: t, V0: V, b0, peak: 0, lim: false};
+      br = {kind, cls, trig, t0: t, V0: V, b0, p0: Math.min(b0, lastPaw), peak: 0, lim: false}; pend = null;
       if (kind === 'VC') br.flow = s.vcFlow || VtT / (Ti * 0.85);
       if (kind === 'PC') br.target = b0 + dP;
       if (kind === 'PCa') { br.target = b0 + (firstA ? 10 : Pa); firstA = false; }
@@ -107,7 +110,7 @@ const SIM = (() => {
           if (x >= Ti) br.done = true;
         } else {
           const tgt = br.target;
-          paw = br.b0 + (tgt - br.b0) * Math.min(1, x / rise);
+          paw = br.p0 + (tgt - br.p0) * Math.min(1, x / rise);
           if (push && pm < 0 && x > rise) paw = tgt - pm * 0.8; // клапан не успевает: выдох пациента «против» аппарата даёт выброс давления
           f = (paw + pm - (PEEP + V / C)) / R;
           if (s.rv && br.cls === 's' && tgt === br.b0 && t - tSw > 0.4) { [paw, f] = level(br.b0, pm, V, C); br.unsup = true; }
@@ -129,9 +132,12 @@ const SIM = (() => {
         paw = base(t);
         f = (paw + pm - (PEEP + V / C)) / R;
         if (s.rv && spE && base(t) === spE.L && t - spE.t < 2) [paw, f] = level(paw, pm, V, C);
+        else if (f > 0 && pm > 0 && (paw - (PEEP + V / C)) / R < 0.01 && t - tExp > refr) { f = (paw + pm - (PEEP + V / C)) / (R + RT); paw -= RT * f; }
         out.ph.push('e');
-        let trig = t - tExp > refr && f > 0.05 && pm > thr;
+        if (!pend && t - tExp > refr && f > 0.02 && pm > thr) pend = {t: t + TD, trig: true};
+        let trig = pend && t >= pend.t - 1e-9 ? pend.trig : false;
         if (!trig && s.autoEvery && t - tExp > s.autoEvery) trig = 'auto';
+        if (trig) pend = null;
         const seq = s.seq;
         if (seq === 'CMV') {
           if (trig) { start(t, s.mandKind, 'a', trig); tNextMand = t + P; }
@@ -153,7 +159,7 @@ const SIM = (() => {
           if (trig) start(t, s.spontKind, 's', trig);
         }
       }
-      V = Math.max(-0.05, V + f * dt);
+      V = Math.max(-0.05, V + f * dt); lastPaw = paw;
       if (s.bi) lv.push(base(t));
       out.t.push(t); out.p.push(paw); out.f.push(f * 60); out.v.push(V * 1000); out.pm.push(pm);
     }
@@ -164,31 +170,58 @@ const SIM = (() => {
 
   const nice = (x, step) => Math.ceil(x / step) * step;
 
+  function scaleOf(res) {
+    const hf = !!res.hfo;
+    return {pMax: nice(Math.max(Math.max(...res.p) + 3, (res.pmax || 0) + 5), 10), fAbs: hf ? nice(Math.max(...res.f.map(Math.abs)) + 1, 10) : nice(Math.max(...res.f.map(Math.abs)) + 2, 20), vMax: hf ? nice(Math.max(...res.v) + 1, 2) : nice(Math.max(...res.v) + 20, 100), vMin: hf ? 0 : Math.min(0, nice(Math.min(...res.v), 50))};
+  }
+  // общая шкала для нескольких графиков (сравнение режимов)
+  function scaleJoin(list) { const ss = list.map(scaleOf); return {pMax: Math.max(...ss.map(x => x.pMax)), fAbs: Math.max(...ss.map(x => x.fAbs)), vMax: Math.max(...ss.map(x => x.vMax)), vMin: Math.min(...ss.map(x => x.vMin))}; }
+
   // Рисует три панели: давление, поток, объём. ann — вертикальные пометки [{t, label}].
-  function draw(svg, res, opt = {}) {
+  function draw(svg, res0, opt = {}) {
+    let res = res0, T0 = 0;
+    if (opt.win) { // лупа: вырезаем окно и пересчитываем шкалы
+      const [a0, b0] = opt.win, idx = res0.t.map((t, k) => t >= a0 - 1e-9 && t <= b0 + 1e-9 ? k : -1).filter(k => k >= 0);
+      const sl = arr => idx.map(k => arr[k]);
+      T0 = res0.t[idx[0]];
+      res = Object.assign({}, res0, {t: sl(res0.t).map(t => t - T0), p: sl(res0.p), f: sl(res0.f), v: sl(res0.v), pm: sl(res0.pm), ph: sl(res0.ph), breaths: res0.breaths.filter(b => b.t >= a0 && b.t <= b0).map(b => Object.assign({}, b, {t: b.t - T0})), efforts: (res0.efforts || []).map(e => Object.assign({}, e, {t: e.t - T0})), win: true});
+    }
     const W = Math.max(280, svg.clientWidth || 600), small = W < 520, eff = !!opt.effort;
     const H = opt.h || (small ? 330 : 390) + (eff ? (small ? 70 : 80) : 0);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const L = small ? 36 : 46, Rm = 10, top = opt.ann ? 22 : 8, gap = 14, axisH = 22;
     const T = res.t[res.t.length - 1];
     const X = t => L + (W - L - Rm) * t / T;
-    const hf = !!res.hfo, pMax = nice(Math.max(Math.max(...res.p) + 3, (res.pmax || 0) + 5), 10), fAbs = hf ? nice(Math.max(...res.f.map(Math.abs)) + 1, 10) : nice(Math.max(...res.f.map(Math.abs)) + 2, 20), vMax = hf ? nice(Math.max(...res.v) + 1, 2) : nice(Math.max(...res.v) + 20, 100), vMin = hf ? 0 : Math.min(0, nice(Math.min(...res.v), 50));
-    const tstep = T <= 5 ? 0.5 : 2;
-    const panels = [
+    const sc = scaleOf(res), hf = !!res.hfo;
+    let {pMax, fAbs, vMax, vMin} = sc;
+    if (opt.scale && !res.win) ({pMax, fAbs, vMax, vMin} = opt.scale);
+    const tstep = res.win ? 0.2 : T <= 5 ? 0.5 : 2;
+    let panels;
+    if (res.win) {
+      const pLo = Math.floor(Math.min(...res.p) - 1), pHi = nice(Math.max(...res.p) + 2, 5), fLo = Math.min(-10, -nice(-Math.min(...res.f) + 2, 10)), fHi = nice(Math.max(...res.f) + 5, 20), vHi = nice(Math.max(...res.v) + 20, 50);
+      panels = [
+        {key: 'p', lo: pLo, hi: pHi, zero: res.peep, name: small ? 'Paw' : 'Давление, смH2O', ticks: [pLo, pHi], w: 1},
+        {key: 'f', lo: fLo, hi: fHi, zero: 0, name: small ? 'Поток' : 'Поток, л/мин', ticks: fLo < -0.25 * fHi ? [fLo, 0, fHi] : [0, fHi], w: 1},
+        {key: 'v', lo: 0, hi: vHi, zero: 0, name: small ? 'Объём' : 'Объём, мл', ticks: [0, vHi], w: 0.8},
+      ];
+    } else panels = [
       {key: 'p', lo: 0, hi: pMax, zero: res.peep, name: small ? 'Paw' : 'Давление, смH2O', ticks: [0, pMax / 2, pMax], w: 1},
       {key: 'f', lo: -fAbs, hi: fAbs, zero: 0, name: small ? 'Поток' : 'Поток, л/мин', ticks: [-fAbs, 0, fAbs], w: 1},
       {key: 'v', lo: vMin, hi: vMax, zero: 0, name: small ? 'Объём' : 'Объём, мл', ticks: [vMin, vMax], w: 1},
     ];
+    // полосы «фаза триггера»: от начала усилия пациента до начала вдоха аппарата
+    const bands = hf || opt.plain ? [] : res.breaths.filter(b => b.trig && !b.auto).map(b => { const e = (res.efforts || []).filter(e => e.t <= b.t + 1e-9 && b.t - e.t < 0.8).pop(); return e ? [Math.max(0, e.t), b.t] : null; }).filter(x => x && x[1] - x[0] > 0.02);
     if (eff) { const m = nice(Math.max(4, ...res.pm.map(Math.abs)), 5); panels.push({key: 'pm', lo: -m, hi: m, zero: 0, name: small ? 'Pmus' : 'Усилие пациента (Pmus)', ticks: [0], w: 0.55, eff: true}); }
     const wsum = panels.reduce((a, p) => a + p.w, 0);
     const unit = (H - top - axisH - gap * (panels.length - 1)) / wsum;
-    const col = {m: 'var(--red)', a: 'var(--red)', s: 'var(--blue)', e: 'var(--ink)'};
+    const plain = !!opt.plain, col = plain ? {m: 'var(--ink)', a: 'var(--ink)', s: 'var(--ink)', e: 'var(--ink)'} : {m: 'var(--red)', a: 'var(--red)', s: 'var(--blue)', e: 'var(--ink)'};
     let g = '', y0 = top;
     panels.forEach((pn, i) => {
       const ph = pn.w * unit, Y = val => y0 + ph - (val - pn.lo) / (pn.hi - pn.lo) * ph;
       g += `<rect x="${L}" y="${y0}" width="${W - L - Rm}" height="${ph}" fill="var(--panel)"/>`;
+      bands.forEach(([a, b]) => { g += `<rect x="${X(a).toFixed(1)}" y="${y0}" width="${Math.max(1.5, X(b) - X(a)).toFixed(1)}" height="${ph}" fill="var(--amber)" opacity="${res.win ? 0.16 : 0.13}"/>`; });
       for (let tt = 0; tt <= T + 1e-9; tt += tstep) g += `<line x1="${X(tt)}" x2="${X(tt)}" y1="${y0}" y2="${y0 + ph}" stroke="var(--grid)"/>`;
-      pn.ticks.forEach(v => { g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end" class="tk">${Math.round(v)}</text>`; });
+      pn.ticks.forEach(v => { g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end" class="tk">${Math.round(v * 10) / 10}</text>`; });
       g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(pn.zero)}" y2="${Y(pn.zero)}" stroke="var(--mut)" stroke-dasharray="${i === 0 ? '4 4' : ''}"/>`;
       if (pn.eff) {
         let d = ''; res.pm.forEach((v, k) => { d += (k ? 'L' : 'M') + X(res.t[k]).toFixed(1) + ' ' + Y(v).toFixed(1); });
@@ -202,7 +235,7 @@ const SIM = (() => {
           const a = Math.max(0, sg.a - 1), b = sg.b;
           let d = '';
           for (let k = a; k <= b; k++) d += (k === a ? 'M' : 'L') + X(res.t[k]).toFixed(1) + ' ' + Y(res[pn.key][k]).toFixed(1);
-          if (sg.c !== 'e' && !res.hfo) g += `<path d="${d} L${X(res.t[b]).toFixed(1)} ${Y(pn.zero)} L${X(res.t[a]).toFixed(1)} ${Y(pn.zero)}Z" fill="${col[sg.c]}" opacity=".16"/>`;
+          if (sg.c !== 'e' && !res.hfo) g += `<path d="${d} L${X(res.t[b]).toFixed(1)} ${Y(pn.zero)} L${X(res.t[a]).toFixed(1)} ${Y(pn.zero)}Z" fill="${col[sg.c]}" opacity="${plain ? '.07' : '.16'}"/>`;
           g += `<path d="${d}" fill="none" stroke="${col[sg.c]}" stroke-width="${sg.c === 'e' ? 1.6 : 2.4}" stroke-linejoin="round"/>`;
         });
         g += `<text x="${L + 6}" y="${y0 + 14}" class="pn">${pn.name}</text>`;
@@ -210,13 +243,13 @@ const SIM = (() => {
       if (i === 0) {
         g += `<text x="${W - Rm - 4}" y="${Y(res.peep) - 4}" text-anchor="end" class="tk hl">${res.hfo ? 'MAP' : 'PEEP'}</text>`;
         if (res.pmax) g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(res.pmax)}" y2="${Y(res.pmax)}" stroke="var(--red)" stroke-dasharray="6 4"/><text x="${W - Rm - 4}" y="${Y(res.pmax) - 4}" text-anchor="end" class="tk hl" fill="var(--red)">Pmax</text>`;
-        res.breaths.filter(b => b.trig).forEach(b => { const x = X(b.t); g += b.auto ? `<path d="M${x} ${y0 + ph - 1} l-5 8 h10z" fill="var(--panel)" stroke="var(--amber)" stroke-width="1.5"/>` : `<path d="M${x} ${y0 + ph - 1} l-5 8 h10z" fill="var(--amber)"/>`; });
+        if (!plain) res.breaths.filter(b => b.trig).forEach(b => { const x = X(b.t); g += b.auto ? `<path d="M${x} ${y0 + ph - 1} l-5 8 h10z" fill="var(--panel)" stroke="var(--amber)" stroke-width="1.5"/>` : `<path d="M${x} ${y0 + ph - 1} l-5 8 h10z" fill="var(--amber)"/>`; });
       }
       y0 += ph + gap;
     });
     const yb = y0 - gap;
-    for (let tt = 0; tt <= T + 1e-9; tt += tstep) g += `<text x="${X(tt)}" y="${yb + 16}" text-anchor="middle" class="tk">${String(Math.round(tt * 10) / 10).replace('.', ',')}</text>`;
-    g += `<text x="${W - Rm}" y="${yb + 16}" text-anchor="end" class="tk">с</text>`;
+    for (let tt = 0; tt <= T + 1e-9; tt += tstep) { const last = tt + tstep > T + 1e-9; if (!last && X(T) - X(tt) < 34) continue; g += `<text x="${last ? W - Rm : X(tt)}" y="${yb + 16}" text-anchor="${last ? 'end' : 'middle'}" class="tk">${String(Math.round((tt + T0) * 10) / 10).replace('.', ',')}${last ? ' с' : ''}</text>`; }
+    if (res.win) bands.forEach(([a, b]) => { g += `<text x="${((X(a) + X(b)) / 2).toFixed(1)}" y="${top + 11}" text-anchor="middle" class="tk hl">триггер</text>`; });
     (opt.ann || []).forEach(a => {
       const x = X(a.t), end = a.t > T * 0.75;
       g += `<line x1="${x}" x2="${x}" y1="${top - 2}" y2="${yb}" stroke="var(--ink)" stroke-dasharray="2 3"/><text x="${x + (end ? -3 : 3)}" y="12" class="an" text-anchor="${end ? 'end' : 'start'}">${a.label}</text>`;
@@ -225,5 +258,5 @@ const SIM = (() => {
     svg.innerHTML = g;
   }
 
-  return {specFromTag, run, draw};
+  return {specFromTag, run, draw, scaleJoin};
 })();

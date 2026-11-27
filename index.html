@@ -35,7 +35,7 @@ button{font:inherit;color:inherit}
 .sr h3{margin:22px 0 6px}.sr .hit{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 4px;cursor:pointer}
 .sr .hit:hover{background:var(--soft)}.sr .hit b{font-size:17px}.sr .hit .dv{color:var(--mut);font-size:14px}.sr .hit .ds{display:block;font-size:15px;margin-top:2px}.sr .hit .md{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .sr mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;border-radius:2px}
-tr.hl td{background:color-mix(in srgb,var(--amber) 22%,transparent)}
+tr.hl td,.srow.hl{background:color-mix(in srgb,var(--amber) 22%,transparent)}
 .top h1{margin:0;font-size:22px;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
 .tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
 .tabs button{flex:none;border:0;background:none;padding:10px clamp(6px,1.6vw,12px) 9px;font-size:clamp(14.5px,3.9vw,16px);min-height:44px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-3px;white-space:nowrap;cursor:pointer}
@@ -64,7 +64,7 @@ main{padding:16px max(4vw,16px) 48px;max-width:1240px;margin:0 auto}
 .tag .p:hover,.tag .p.on{border-color:var(--red)}
 .tag .sep{color:var(--mut);font-weight:400}
 .notag{font-size:22px;font-weight:700;margin:18px 0 6px}
-.conf{display:inline-block;font-size:13px;padding:3px 8px;border-radius:4px;border:1px solid var(--line);margin-top:4px}
+.conf{font-size:13px;color:var(--mut);margin-top:4px}.conf b{font-weight:600;color:var(--ink)}
 .conf.article{border-color:var(--ink)}
 .conf.derived{border-style:dashed}
 .parts{display:grid;gap:8px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}
@@ -97,13 +97,34 @@ ul.tips li{margin-bottom:6px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px}
 td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
-td.sc{font-weight:700;white-space:nowrap}
-td .n{display:block;color:var(--red);font-size:14px;margin-top:3px}
+td.sc{font-weight:700;min-width:7em}
+td .n,.sv .n{display:block;color:var(--red);font-size:14px;margin-top:3px}
+.srow{display:grid;grid-template-columns:minmax(110px,30%) minmax(0,1fr);gap:3px 16px;padding:9px 8px;border-bottom:1px solid var(--line);font-size:15px}.srow.sh{font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding-block:6px}.sk{font-weight:700;overflow-wrap:anywhere}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr);font-size:14px}.srow.sh{display:none}}
 .an{display:flex;flex-wrap:wrap;gap:6px}
+.lvgrid{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);grid-template-areas:'panel mon' 'panel stick' 'panel notes' 'panel loops' 'panel .';column-gap:20px;margin-top:12px;align-items:start}.lvpanel{grid-area:panel;position:sticky;top:120px}.lvstick{grid-area:stick}.lvmini{display:none}.lvmon{grid-area:mon}.lvnotes{grid-area:notes}.lvloops{grid-area:loops}
+.lvs{display:grid;grid-template-columns:1fr auto;gap:0 8px;margin:6px 0 10px;font-size:14px}.lvs span{color:var(--mut)}.lvs b{font-size:15px}.lvs b small{font-weight:400;color:var(--mut)}.lvs input{grid-column:1/-1;width:100%;accent-color:var(--red);height:28px}
+.lvmon{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:6px;margin-bottom:10px}.lvc{border:1px solid var(--line);border-radius:8px;padding:6px 8px}.lvc span{display:block;font-size:12px;color:var(--mut)}.lvc b{font-size:20px}.lvc small{color:var(--mut);margin-left:3px;font-size:12px}.lvc.warn{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}.lvc.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
+.loops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.loop{width:100%;max-width:400px;height:auto;display:block}
+@media(max-width:760px){.lvgrid{display:block}.lvpanel{position:static}.lvstick{position:sticky;top:var(--toph,150px);z-index:3;background:var(--bg);padding:4px 0}.lvstick .scope{margin:0}.lvmini{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--mut);padding:2px 2px 4px}.lvmini b{color:var(--ink)}.lvmini .warn b{color:#b06a00}.lvmini .bad b{color:var(--red)}.lvmon{grid-template-columns:repeat(3,minmax(0,1fr))}.lvc b{font-size:17px}}
+.qzstat{color:var(--mut);font-size:14px;margin:10px 0}.qz{border:1px solid var(--line);border-radius:12px;padding:14px 16px;max-width:900px}.qz h3{margin-top:0}
+.qzname{margin:6px 0 12px}.qzdev{color:var(--mut);font-size:15px}.qzmode{font-size:28px;font-weight:800;line-height:1.2}.qzru{font-size:17px;color:var(--mut)}.qzhint{font-size:14px;background:var(--soft);padding:8px 10px;border-radius:8px}
+.qzopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.qzo{font:inherit;font-weight:700;font-size:17px;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:48px}.qzo:hover:not(:disabled){border-color:var(--ink)}.qzo.ok{border-color:#1a7f37;background:color-mix(in srgb,#1a7f37 15%,transparent)}.qzo.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 13%,transparent)}.qzo:disabled{cursor:default}
+.qzres{margin-top:14px;padding:12px 14px;border-radius:10px;border-left:4px solid #1a7f37;background:var(--soft)}.qzres.bad{border-left-color:var(--red)}.qznext{margin-top:12px;font-weight:700}
+@media(max-width:600px){.qzopts{grid-template-columns:minmax(0,1fr)}.qzmode{font-size:24px}}
+.cpicks{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start}.cpick{border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}.cpick .fld{display:block;margin:4px 0 8px}.cpick select{width:100%}.cswap{align-self:center}
+.cab{display:inline-block;min-width:22px;text-align:center;font-weight:800;font-size:13px;border-radius:5px;padding:1px 6px;background:var(--ink);color:var(--bg);margin-right:6px}
+.cmpsum{margin:14px 0 8px;padding:10px 12px;border-left:3px solid var(--amber);background:var(--soft);max-width:80ch}.cmpsum.same{border-left-color:var(--blue)}
+.ctab{border-top:2px solid var(--ink)}.ctr{display:grid;grid-template-columns:minmax(120px,22%) minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:7px 6px;border-bottom:1px solid var(--line);font-size:14px}.ctr .cn{color:var(--mut)}.ctr.cdf{background:color-mix(in srgb,var(--amber) 14%,transparent)}.ctr.cdf div[data-l]{font-weight:700}
+.c2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.ctl{font-weight:700;margin:4px 0}.ctl small{font-weight:400;color:var(--mut)}
+.cset{border-top:2px solid var(--ink)}.csr{display:grid;grid-template-columns:minmax(110px,20%) minmax(0,1fr) minmax(0,1fr);gap:4px 14px;padding:8px 6px;border-bottom:1px solid var(--line);font-size:14px}.csr.sh{font-size:13px;color:var(--mut);font-weight:600}.csr .cn{color:var(--mut)}.csr .cv b{display:block}.csr .cv span{display:block;color:var(--mut);font-size:13px;margin:1px 0 4px}.csr .cv em{color:var(--mut)}.csr.only{background:color-mix(in srgb,var(--amber) 12%,transparent)}
+@media(max-width:760px){.cpicks{grid-template-columns:minmax(0,1fr)}.cswap{justify-self:start}.c2{grid-template-columns:minmax(0,1fr)}.ctr,.csr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ctr .cn,.csr .cn{grid-column:1/-1;font-weight:600;color:var(--ink)}.csr.sh{display:none}.ctr div[data-l]::before,.csr div[data-l]::before{content:attr(data-l) " ";font-weight:800;font-size:12px;color:var(--mut)}}
+.dc{border-bottom:1px solid var(--line)}.dc summary{cursor:pointer;list-style:none;padding:10px 0;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.dc summary::-webkit-details-marker{display:none}.dc summary b{font-size:16px;min-width:12em}.dc summary span{color:var(--mut);font-size:14px}.dc[open] summary span{display:none}.dc .n{color:var(--red);font-size:14px;margin:0 0 6px}.dr{display:grid;grid-template-columns:minmax(120px,32%) minmax(0,1fr);gap:2px 14px;padding:6px 0;border-top:1px dashed var(--line);font-size:14px}.dr span{color:var(--mut)}.dr i,.anr i{font-style:normal;color:var(--ink)}.dn{font-size:13px;color:var(--mut);margin:6px 0 10px}@media(max-width:600px){.dr{grid-template-columns:minmax(0,1fr)}}
+.ana summary{cursor:pointer;color:var(--mut);padding:4px 0}.ana summary:hover{color:var(--ink)}.anl{margin-top:6px}.anr{padding:6px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}.anr b{margin-right:8px}.anr span{color:var(--mut)}.anr .lnk{font-size:14px;min-height:24px}
 .src{font-size:13px;color:var(--mut);margin-top:24px;border-top:1px solid var(--line);padding-top:10px}
 .empty{color:var(--mut)}
 .lead{max-width:70ch;color:var(--mut);margin:0 0 14px}
-.cls h3{margin-top:22px}
+.cls h3{margin-top:22px}.cs{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:17px;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:0}.cs small{font-size:13px;color:var(--mut);font-weight:400}.cs code,.cc code{font-family:inherit;font-weight:800}.cc summary code{font-size:16px;min-width:8.5em}.cc summary em{font-style:normal;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:0 7px}.cc summary .h{color:var(--ink);font-size:13px;flex-basis:100%}.cc[open] summary .h{display:block}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}td.sc{white-space:normal}}
 @media(max-width:899px){.mlist{display:flex;flex-wrap:wrap;gap:6px}.grp{width:100%;margin:10px 0 0}.mrow{border:1px solid var(--line);border-radius:6px;padding:8px 11px;min-height:40px}.mrow code{display:none}.mrow[aria-current=true]{background:var(--ink);color:var(--bg);box-shadow:none}}
 .wait{font-size:13px;color:var(--mut);margin-top:12px}.wait summary{cursor:pointer;font-weight:600;min-height:32px}
@@ -111,6 +132,11 @@ td .n{display:block;color:var(--red);font-size:14px;margin-top:3px}
 .meter.lv1 i.on{background:#8a8a8a}.meter.lv2 i.on{background:var(--amber)}.meter.lv3 i.on{background:var(--blue)}.meter.lv4 i.on{background:var(--red)}
 .meter.sm i{width:6px;height:10px;border-radius:1px}.meter.sm{margin:0 0 0 6px}
 .mlvl .meter.lv3 i.on,.meter.sm.lv3 i.on{background:var(--red)}.mlvl .meter.lv2 i.on{background:var(--amber)}
+.alarms{margin-top:28px;scroll-margin-top:130px}.alarms h2{margin:0 0 4px}.alq{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:8px 0}
+.agrp{font-weight:700;margin:18px 0 6px;font-size:15px}.al{border-top:1px solid var(--line);padding:8px 0}.al summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline}.al summary::-webkit-details-marker{display:none}
+.al p{margin:6px 0 4px 46px;color:var(--mut)}.al ol{margin:4px 0 4px 64px;padding:0}.al li{margin:2px 0}
+.ap{display:inline-block;min-width:36px;text-align:center;font-weight:800;font-size:13px;border-radius:5px;padding:1px 4px;flex:none}.ap.p3{background:var(--red);color:#fff}.ap.p2{background:var(--amber);color:#111}.ap.p1{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.alnone{color:var(--mut);margin-top:8px}.hit .ap{margin-right:4px}.hx summary{cursor:pointer;list-style:none}.hx summary::-webkit-details-marker{display:none}.hx summary h3{display:inline}.hx summary h3::after{content:' ▸';color:var(--mut);font-weight:400}.hx[open] summary h3::after{content:' ▾'}.hx{margin:18px 0}.foot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:14px}.foot details{flex:1 1 260px}.foot summary{cursor:pointer;color:var(--mut);padding:4px 0}.foot summary:hover{color:var(--ink)}.chk ul{margin:4px 0 6px;padding-left:18px}.chk li{margin:4px 0}.chk .ck{color:var(--mut)}.n0{color:var(--mut);font-size:13px;margin:4px 0}.rept{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);margin:4px 0 6px;box-sizing:border-box}.al.hlx{background:color-mix(in srgb,var(--amber) 20%,transparent);border-radius:6px}.chip.dim{opacity:.45}.chip.dim[aria-pressed=true]{opacity:.75}.agf{margin:2px 0 6px}.alarms{margin-top:18px}.alink{margin-left:0}
 .mlvl,.dtier{font-size:14px;margin-top:8px;color:var(--mut)}.mlvl b,.dtier b{color:var(--ink)}
 .dtier summary{cursor:pointer;list-style:none}.dtier summary::-webkit-details-marker{display:none}.dtier summary u{color:var(--blue);text-decoration:underline;font-size:13px}
 .dtier ul{margin:6px 0 0 18px;padding:0}.dtier p{margin:6px 0 0;font-size:13px}
@@ -149,6 +175,7 @@ td.val{font-weight:800;font-size:18px;white-space:nowrap;font-stretch:112%}
   <div class="hrow"><h1>Режимы ИВЛ</h1><input id="q" type="search" placeholder="Поиск: PEEP, Pвыс, PRVC, триггер…" autocomplete="off" aria-label="Поиск по настройкам, режимам и терминам"></div>
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-v="dev" aria-selected="true">Аппараты</button>
+    <button role="tab" data-v="al" aria-selected="false">Тревоги</button>
     <button role="tab" data-v="cls" aria-selected="false">Классы</button>
     <button role="tab" data-v="dict" aria-selected="false">Словарь</button>
     <button role="tab" data-v="tools" aria-selected="false">Инструменты</button>
@@ -168,6 +195,8 @@ td.val{font-weight:800;font-size:18px;white-space:nowrap;font-stretch:112%}
 <script src="transport.js"></script>
 <script src="neo.js"></script>
 <script src="neo2.js"></script>
+<script src="alarms.js"></script>
+<script src="checks.js"></script>
 <script src="tiers.js"></script>
 <script src="tools.js"></script>
 <script src="sim.js"></script>
@@ -175,7 +204,8 @@ td.val{font-weight:800;font-size:18px;white-space:nowrap;font-stretch:112%}
 {
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const CONF = {article: 'Класс указан в статье 2025', manual: 'Класс указан в руководстве', derived: 'Выведено по правилам — проверить'};
+const CONF = {article: 'код приведён в статье', manual: 'код по описанию в руководстве', derived: 'код определён по описанию режима'};
+const CLS_NAME = 'Таксономия режимов ИВЛ 2025 (TAG, Chatburn)';
 const load = k => { try { return JSON.parse(localStorage.getItem('ivl.' + k)); } catch (e) { return null; } };
 const save = (k, v) => { try { localStorage.setItem('ivl.' + k, JSON.stringify(v)); } catch (e) {} };
 
@@ -251,8 +281,17 @@ function simCaption(sp, res, m) {
   return t;
 }
 function drawAll() {
+  const items = [];
   document.querySelectorAll('svg[data-sim]').forEach(svg => {
-    try { const o = JSON.parse(svg.dataset.sim); const sp = Object.assign(SIM.specFromTag(o.tag, o.m || {}, o), o.extra || {}); const res = SIM.run(sp); SIM.draw(svg, res, {ann: o.ann, note: res.breaths.length ? '' : (o.passiveNote || 'Апноэ: вдохов нет'), h: o.h, effort: o.effort}); } catch (e) { svg.innerHTML = ''; }
+    try { const o = JSON.parse(svg.dataset.sim); const sp = Object.assign(SIM.specFromTag(o.tag, o.m || {}, o), o.extra || {}); items.push({svg, o, res: SIM.run(sp)}); } catch (e) { svg.innerHTML = ''; }
+  });
+  const groups = {}; items.forEach(x => { if (x.o.grp) (groups[x.o.grp] = groups[x.o.grp] || []).push(x.res); });
+  items.forEach(({svg, o, res}) => {
+    try {
+      let win = null; if (o.zoom) { const b = res.breaths.find(x => x.trig && !x.auto && !x.sync && x.t > 2) || res.breaths.find(x => x.trig && !x.auto); if (b) win = [Math.max(0, b.t - 0.7), b.t + 0.45]; }
+      const scale = o.grp && groups[o.grp].length > 1 && !groups[o.grp].some(r => r.hfo) ? SIM.scaleJoin(groups[o.grp]) : null;
+      SIM.draw(svg, res, {ann: o.ann, note: res.breaths.length ? '' : (o.passiveNote || 'Апноэ: вдохов нет'), h: o.h, effort: o.effort || !!win, win, scale, plain: o.plain});
+    } catch (e) { svg.innerHTML = ''; }
   });
 }
 const ro = new ResizeObserver(() => drawAll());
@@ -272,17 +311,26 @@ function partsHtml(t) {
 
 function analogs(t, self) {
   if (!t) return '';
-  const out = [];
+  const groups = new Map(); let n = 0; const devs = new Set();
   DEVICES.filter(d => d.modes).forEach(d => d.modes.forEach(m => {
     if (HIDE[d.id] || !myRep(d)) return;
     const all = [m.tag, ...Object.values(m.tags || {})];
-    if (all.some(x => core(x) === core(t)) && modeKey(d, m) !== self) out.push(`<button class="chip" data-go="${esc(d.id)}|${esc(m.id)}">${esc(m.en)}<small>${esc(devLabel(d, m))}</small></button>`);
+    if (!all.some(x => core(x) === core(t)) || modeKey(d, m) === self) return;
+    const k = m.en.replace(/\s+/g, ' ').trim();
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push([d, m]); n++; devs.add(d.id);
   }));
-  return out.length ? `<div class="an">${out.join('')}</div>` : '<p class="empty">Среди добавленных аппаратов аналогов с тем же кодом пока нет.</p>';
+  if (!n) return '<p class="empty">Среди добавленных аппаратов аналогов с тем же кодом пока нет.</p>';
+  const rows = [...groups.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])).map(([k, xs]) =>
+    `<div class="anr"><b>${esc(k)}</b><span>${byBrand(xs.map(([d, m]) => [d, `<button class="lnk" data-go="${esc(d.id)}|${esc(m.id)}">${esc(shortCol(d))}</button>`]))}</span></div>`).join('');
+  return `<details class="ana"${n <= 6 ? ' open' : ''}><summary>Тот же код: ${n} ${plural(n, 'режим', 'режима', 'режимов')} на ${devs.size} ${plural(devs.size, 'аппарате', 'аппаратах', 'аппаратах')}</summary><div class="anl">${rows}</div></details>`;
 }
+const byBrand = items => { const m = new Map(); items.forEach(([d, html]) => { const b = brandOf(d); if (!m.has(b)) m.set(b, []); m.get(b).push(html); }); return [...m.entries()].map(([b, xs]) => `<i>${esc(b)}:</i> ${xs.join(', ')}`).join('; '); };
+const shortCol = d => { const n = MERGED[d.id] || (d.id === 'sv800' ? 'Mindray SV300 / SV800' : d.name), b = brandOf(d); if (b === 'Medtronic') return n.replace('Puritan Bennett', 'PB'); return n.startsWith(b + ' ') ? n.slice(b.length + 1) : n.replace(/^(Dräger|GE|Hamilton|Mindray|Maquet|Acutronic|Heinen \+ Löwenstein|Vyaire)\s+/, ''); };
+const plural = (n, one, few, many) => n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : many;
 
 function setTable(rows) {
-  return `<div class="scroll"><table class="stack"><thead><tr><th>На экране (EN / RU)</th><th>Что меняет</th></tr></thead><tbody>${rows.map(s => `<tr data-k="${esc(s.en + '|' + s.ru)}"><td class="sc" data-l="На экране">${esc(s.en)}${s.ru && s.ru !== s.en ? ' / ' + esc(s.ru) : ''}</td><td data-l="Что меняет">${esc(s.what)}${s.note ? `<span class="n">${esc(s.note)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="sets"><div class="srow sh"><div>На экране (EN / RU)</div><div>Что меняет</div></div>${rows.map(s => `<div class="srow" data-k="${esc(s.en + '|' + s.ru)}"><div class="sk">${esc(s.en)}${s.ru && s.ru !== s.en ? ' / ' + esc(s.ru) : ''}</div><div class="sv">${esc(s.what)}${s.note ? `<span class="n">${esc(s.note)}</span>` : ''}</div></div>`).join('')}</div>`;
 }
 
 function viewDev() {
@@ -290,14 +338,7 @@ function viewDev() {
   let d = devById(st.dev) || ready[0];
   if (!d.modes || !myOK(d)) { d = ready.find(myOK) || ready[0]; st.dev = d.id; st.mode = null; }
   const vis = ready.filter(myOK);
-  const kinds = Object.keys(KINDS).filter(k => vis.some(x => x.kind === k));
-  const pk = st.pk && st.pk.dev === d.id ? st.pk : {kind: d.kind, brand: brandOf(d), dev: d.id};
-  st.pk = pk;
-  const brands = [...new Set(vis.filter(x => x.kind === pk.kind).map(brandOf))];
-  const models = vis.filter(x => x.kind === pk.kind && brandOf(x) === pk.brand);
-  const picker = `<div class="seg kinds" role="tablist">${kinds.map(k => `<button class="chip" data-kind="${k}" aria-pressed="${k === pk.kind}">${esc(KINDS[k])}<small>${vis.filter(x => x.kind === k).length}</small></button>`).join('')}</div>
-  <div class="chips brands">${brands.map(b => `<button class="chip" data-brand="${esc(b)}" aria-pressed="${b === pk.brand}">${esc(b)}<small>${vis.filter(x => x.kind === pk.kind && brandOf(x) === b).length}</small></button>`).join('')}</div>
-  ${models.length > 1 ? `<div class="lbl">Модель</div><div class="chips models">${models.map(x => `<button class="chip" data-dev="${x.id}" aria-pressed="${x.id === d.id}">${esc(shortName(x))}</button>`).join('')}</div>` : ''}`;
+  const picker = pickerHtml(d, vis);
   const tier = TIER[d.id];
   const tierHtml = tier ? `<details class="dtier"><summary>${meter(tier[0], 4)}<b>${esc(d.name)}</b> — класс: <b>${TIER_NAMES[tier[0]]}</b> <u>почему</u></summary><ul>${tier[1].map(x => `<li>${esc(x)}</li>`).join('')}</ul><p>${esc(TIER_RULE)}</p></details>` : '';
   let m = d.modes.find(x => x.id === st.mode) || d.modes.find(x => x.tag) || d.modes[0];
@@ -318,7 +359,7 @@ function viewDev() {
   const myBar = `<div class="mybar"><button class="chip" data-myedit="${st.myEdit ? 0 : 1}">${st.my.length ? `Мои аппараты (${st.my.length})` : 'Мои аппараты: выбрать'}</button>${st.my.length ? `<button class="chip" data-myon="${st.myOn ? 0 : 1}" aria-pressed="${st.myOn}">${st.myOn ? 'Показаны только мои' : 'Показаны все'}</button>` : ''}</div>`;
   app.innerHTML = `${myBar}${myPanel}
   ${picker}
-  ${tierHtml}
+  ${tierHtml}${alOf(d) ? `<button class="chip alink" data-view="al" style="margin-top:10px">Тревоги аппарата (${alOf(d).items.length}) →</button>` : ''}
   ${wait.length ? `<details class="wait"><summary>Ещё ${wait.length} ${wait.length % 10 === 1 && wait.length % 100 !== 11 ? 'аппарат готовится' : [2, 3, 4].includes(wait.length % 10) && ![12, 13, 14].includes(wait.length % 100) ? 'аппарата готовятся' : 'аппаратов готовятся'}</summary>${esc(wait.map(x => x.name).join(', '))}</details>` : ''}
   <div class="grid" style="margin-top:20px">
     <aside class="side"><div class="mlist">${list}</div></aside>
@@ -326,49 +367,144 @@ function viewDev() {
       <h2>${esc(m.en)}</h2>
       <div class="names">${esc(d.name)} · на экране: <span>${esc(m.en)}</span>${m.ru !== m.en ? ' · в русском интерфейсе: <span>' + esc(m.ru) + '</span>' : ''}</div>
       ${tagHtml}
-      <span class="conf ${esc(m.conf)}">${esc(CONF[m.conf])}</span>${(() => { const lv = modeLevel(t, m); return `<div class="mlvl">${meter(lv, 3, 'lv' + lv)}Сложность режима: <b>${LVL_NAMES[lv]}</b>. ${esc(LVL_WHY[lv])}</div>`; })()}${p ? `<div class="cg">По Горячеву: <b>${esc(cgroup(t, m))}</b> · по Сатишуру: <b>${esc(cgroupSat(t, m))}</b></div>` : ''}
+      ${p ? `<div class="conf"><b>${CLS_NAME}</b> · ${esc(CONF[m.conf] || '')}</div>` : ''}${(() => { const lv = modeLevel(t, m); return `<div class="mlvl">${meter(lv, 3, 'lv' + lv)}Сложность режима: <b>${LVL_NAMES[lv]}</b>. ${esc(LVL_WHY[lv])}</div>`; })()}${p ? `<div class="cg">По Горячеву: <b>${esc(cgroup(t, m))}</b> · по Сатишуру: <b>${esc(cgroupSat(t, m))}</b></div>` : ''}
       ${opts ? `<div class="lbl">Опции, меняющие класс</div><div class="opts">${opts}</div>${optNotes ? `<p class="optnote">${optNotes}</p>` : ''}` : ''}
-      ${p ? (() => { const sim = st.sim; const sp = Object.assign(SIM.specFromTag(t, m, sim), {}); const res = SIM.run(sp); return `<div class="simctl"><label class="opt"><input type="checkbox" id="sim-active" data-sim="active" ${sim.active ? 'checked' : ''}>Пациент дышит сам</label><label class="opt"><input type="checkbox" id="sim-stiff" data-sim="stiff" ${sim.stiff ? 'checked' : ''}>${m.hfo ? 'Лёгкие жёстче со 2-й секунды' : 'Лёгкие жёстче с 7-й секунды'}</label></div>
-      <div class="scope"><svg data-sim='${esc(JSON.stringify({tag: t, m: {bi: m.bi, aprv: m.aprv, psHigh: m.psHigh, hfo: m.hfo, noPS: m.noPS, noSync: m.noSync}, active: sim.active, stiff: sim.stiff, passiveNote: 'Пациент не дышит — вдохов нет'}))}' role="img" aria-label="Кривые давления, потока и объёма"></svg></div>
+      ${p ? (() => { const sim = st.sim; const sp = Object.assign(SIM.specFromTag(t, m, sim), {}); const res = SIM.run(sp); return `<div class="simctl"><label class="opt"><input type="checkbox" id="sim-active" data-sim="active" ${sim.active ? 'checked' : ''}>Пациент дышит сам</label><label class="opt"><input type="checkbox" id="sim-stiff" data-sim="stiff" ${sim.stiff ? 'checked' : ''}>${m.hfo ? 'Лёгкие жёстче со 2-й секунды' : 'Лёгкие жёстче с 7-й секунды'}</label>${sim.active && !m.hfo && res.breaths.some(b => b.trig && !b.auto) ? `<label class="opt"><input type="checkbox" id="sim-zoom" data-sim="zoom" ${sim.zoom ? 'checked' : ''}>Лупа: начало вдоха пациента</label>` : ''}</div>
+      <div class="scope"><svg data-sim='${esc(JSON.stringify({tag: t, m: {bi: m.bi, aprv: m.aprv, psHigh: m.psHigh, hfo: m.hfo, noPS: m.noPS, noSync: m.noSync}, active: sim.active, stiff: sim.stiff, zoom: !!(sim.zoom && sim.active), passiveNote: 'Пациент не дышит — вдохов нет'}))}' role="img" aria-label="Кривые давления, потока и объёма"></svg></div>
       <div class="legend"><span><i style="background:var(--red)"></i>принудительные вдохи${m.bi ? ' и смена уровней' : ''}</span><span><i style="background:var(--blue)"></i>спонтанные вдохи</span><span><i style="background:var(--amber);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>вдох запустил пациент (триггер)</span><span>модель: C 50 мл/смH2O, R 10 смH2O/л/с</span></div>
-      <p class="simnote">${esc(simCaption(sp, res, m))}</p>`; })() : ''}
+      <p class="simnote">${sim.zoom && sim.active ? 'Лупа — 1 секунда вокруг вдоха, который запустил пациент (шкалы увеличены). Жёлтая полоса — фаза триггера: усилие пациента (Pmus) уже началось, давление опускается ниже PEEP на 1–2 смH2O, появляется небольшой поток вдоха (несколько л/мин) и объём начинает расти; через ~0,1 с после срабатывания триггера аппарат начинает вдох. На обычном масштабе эти изменения малы — так и на экране реального аппарата. ' : ''}${esc(simCaption(sp, res, m))}</p>`; })() : ''}
       ${partsHtml(t)}
       <h3>Как работает</h3><p>${esc(m.how)}</p>
       <h3>Особенности</h3><ul class="tips">${m.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <h3>Настройки</h3>${setTable(m.set)}
       <h3>Аналоги на других аппаратах</h3>${analogs(t, self)}
+      ${p ? `<button class="chip" data-cmpfrom="1" style="margin-top:12px">Сравнить с другим режимом →</button>` : ''}
+      <div class="foot">${checkBox(checksFor(d, ['cls', 'ru'], m))}${reportBox(`${MERGED[d.id] || d.name} · ${m.en} · ${t || 'без кода'} · ${APP_VER}`)}</div>
       <div class="src">Источник: ${esc(d.sw)}, ${esc(m.src)}.${d.note ? ' ' + esc(d.note) : ''} Классификация — Fajardo-Campoverdi A. и др. Update of the taxonomy of mechanical ventilation modes. Med Intensiva 2025.</div>
     </article>
   </div>`;
 }
+const alOf = x => ALARMS[x.id] || ALARMS[HIDE[x.id]];
+const CHANGES = [
+  ['1.20', 'поиск тревог из общей строки; «Нашли ошибку?» и «Сверить на аппарате» внизу режимов и тревог; этот список изменений'],
+  ['1.19', 'живой симулятор с ползунками, монитором и петлями'],
+  ['1.18', 'тренажёр для ординаторов'],
+  ['1.17', 'сравнение двух режимов'],
+  ['1.16', 'тревоги для всех 64 аппаратов'],
+  ['1.15', 'фаза триггера на кривых и «лупа»; новые «Классы», словарь и аналоги; таблица настроек на iPad'],
+  ['1.12', 'отдельная вкладка «Тревоги»'],
+  ['1.8', 'справочник тревог (первые аппараты)'],
+  ['1.4–1.7', 'транспортные и неонатальные аппараты, ВЧО в симуляторе'],
+  ['1.0', 'выбор «тип → марка → модель», класс аппарата и сложность режима'],
+];
+const APP_VER = 'v1.20', REPO = 'https://github.com/SmirnovIV1/IVL';
+function checksFor(d, kinds, m) { const ids = [d.id, HIDE[d.id]].filter(Boolean); return CHECKS.filter(c => ids.includes(c.dev) && kinds.includes(c.k) && (!c.m || (m && c.m.test(m.en)))); }
+function checkBox(list) {
+  if (!list.length) return '';
+  return `<details class="chk"><summary>Сверить на аппарате (${list.length})</summary><ul>${list.map(c => `<li><span class="ck">${esc(CHECK_K[c.k])}:</span> ${esc(c.t)}${c.test ? `<br><i>Как проверить:</i> ${esc(c.test)}` : ''}</li>`).join('')}</ul><p class="n0">Проверили? Напишите через «Нашли ошибку?» — что показал аппарат.</p></details>`;
+}
+function reportBox(ctx) {
+  return `<details class="rep"><summary>Нашли ошибку?</summary><p class="n0">Опишите, что не так — например, что показывает экран аппарата. Будет указано: ${esc(ctx)}.</p><textarea class="rept" rows="3" placeholder="Что не так…"></textarea><div class="chips"><button class="chip" data-rep="gh" data-ctx="${esc(ctx)}">Отправить через GitHub</button>${navigator.share ? `<button class="chip" data-rep="share" data-ctx="${esc(ctx)}">Поделиться…</button>` : ''}<button class="chip" data-rep="copy" data-ctx="${esc(ctx)}">Скопировать текст</button></div></details>`;
+}
+function pickerHtml(d, vis, mark) {
+  const kinds = Object.keys(KINDS).filter(k => vis.some(x => x.kind === k));
+  const pk = st.pk && st.pk.dev === d.id ? st.pk : {kind: d.kind, brand: brandOf(d), dev: d.id};
+  st.pk = pk;
+  const brands = [...new Set(vis.filter(x => x.kind === pk.kind).map(brandOf))];
+  const models = vis.filter(x => x.kind === pk.kind && brandOf(x) === pk.brand);
+  const cnt = xs => mark ? xs.filter(mark).length : xs.length;
+  return `<div class="seg kinds" role="tablist">${kinds.map(k => `<button class="chip" data-kind="${k}" aria-pressed="${k === pk.kind}">${esc(KINDS[k])}<small>${cnt(vis.filter(x => x.kind === k))}</small></button>`).join('')}</div>
+  <div class="chips brands">${brands.map(b => `<button class="chip" data-brand="${esc(b)}" aria-pressed="${b === pk.brand}">${esc(b)}<small>${cnt(vis.filter(x => x.kind === pk.kind && brandOf(x) === b))}</small></button>`).join('')}</div>
+  ${models.length > 1 || mark ? `<div class="lbl">Модель</div><div class="chips models">${models.map(x => `<button class="chip${mark && !mark(x) ? ' dim' : ''}" data-dev="${x.id}" aria-pressed="${x.id === d.id}">${esc(shortName(x))}</button>`).join('')}</div>` : ''}`;
+}
+function viewAl() {
+  const ready = DEVICES.filter(x => x.modes);
+  let d = devById(st.dev) || ready[0];
+  if (!d.modes || !myOK(d)) { d = ready.find(myOK) || ready[0]; st.dev = d.id; st.mode = null; }
+  const vis = ready.filter(myOK), has = x => !!alOf(x);
+  const n = vis.filter(has).length;
+  app.innerHTML = `<p class="lead" style="margin:0 0 10px">Готово для ${n} из ${vis.length} аппаратов${st.myOn && st.my.length ? ' (ваших)' : ''}; серые — пока без тревог.</p>
+  ${pickerHtml(d, vis, has)}
+  ${has(d) ? alarmsHtml(d) : `<section class="alarms"><h2>Тревоги: ${esc(MERGED[d.id] || d.name)}</h2><p class="lead">Для этого аппарата тревоги ещё не добавлены.</p></section>`}`;
+}
+function alarmsHtml(d) {
+  const al = alOf(d); if (!al) return '';
+  const pri = p => p == null ? '' : [].concat(p).map(x => `<span class="ap p${x}" title="${ALARM_PRI[x][1]} приоритет">${ALARM_PRI[x][0]}</span>`).join('');
+  const body = ALARM_GROUPS.map((g, gi) => { const it = al.items.filter(x => x.g === gi); if (!it.length) return '';
+    return `<div class="agrp" data-ag="${gi}">${esc(g)}</div>` + it.map(x => `<details class="al" data-ai="${al.items.indexOf(x)}" data-ag="${gi}" data-t="${esc((x.n + ' ' + x.m + ' ' + x.d.join(' ')).toLowerCase())}"><summary>${pri(x.p)}<b>${esc(x.n)}</b></summary><p>${esc(x.m)}</p><ol>${x.d.map(y => `<li>${esc(y)}</li>`).join('')}</ol></details>`).join(''); }).join('');
+  return `<section class="alarms" id="alarms" data-ag=""><h2>Тревоги: ${esc(MERGED[d.id] || d.name)}</h2>
+  <p class="lead" style="margin:0">Текст — как на экране. Кратко: что значит и что делать по порядку. ${al.nopri ? 'Приоритет в руководстве этого аппарата не указан.' : 'Цвет — приоритет: <span class="ap p3">!!!</span> высокий, <span class="ap p2">!!</span> средний, <span class="ap p1">!</span> низкий.'}</p>
+  <input class="alq" type="search" placeholder="Найти тревогу: апноэ, PEEP, батарея…" aria-label="Поиск тревоги">
+  <div class="chips agf"><button class="chip" data-agf="" aria-pressed="true">Все<small>${al.items.length}</small></button>${ALARM_GROUPS.map((g, gi) => { const k = al.items.filter(x => x.g === gi).length; return k ? `<button class="chip" data-agf="${gi}" aria-pressed="false">${esc(ALARM_SHORT[gi])}<small>${k}</small></button>` : ''; }).join('')}</div>
+  ${body}<p class="alnone" hidden>Ничего не найдено.</p>
+  <div class="src">Источник: ${esc(al.src)}. Пересказ, а не цитата — при расхождении верен экран и руководство аппарата.</div><div class="foot">${checkBox(checksFor(d, ['al']))}${reportBox(`${MERGED[d.id] || d.name} · тревоги · ${APP_VER}`)}</div></section>`;
+}
 
+function codeHint(t, only) {
+  const p = parse(t); if (!p) return '';
+  const cv = {VC: 'объём', PC: 'давление'}[p.cv], sq = {CMV: 'все вдохи принудительные', IMV: 'принудительные + спонтанные', CSV: 'все вдохи спонтанные'}[p.seq];
+  const sc = x => x && TAXO.scheme[x] ? TAXO.scheme[x][0].replace(/\s*\(.*\)/, '') : '';
+  const tg = p.b ? `принуд. — ${sc(p.a)}, спонт. — ${sc(p.b)}` : sc(p.a);
+  if (only) return 'управление: ' + tg + (p.imv ? ` · IMV(${p.imv})` : '') + (p.v ? ` · ${p.v}` : '');
+  return [cv, sq, tg].filter(Boolean).join(' · ') + (p.v ? ` · ${p.v}` : '');
+}
 function viewCls() {
-  const map = {}, clin = st.clsMode === 'clin' || st.clsMode === 'sat', sat = st.clsMode === 'sat';
+  const clin = st.clsMode === 'clin' || st.clsMode === 'sat', sat = st.clsMode === 'sat';
+  const lab = {sync: 'с триггером', 'ps+sync': 'с триггером и ΔPPS', cpap: 'CPAP', mcpap: 'CPAP', cpap0: 'CPAP', psync: 'с PSync', af: 'с AutoFlow', plim: 'с ограничением давления', 'af+plim': 'с AutoFlow', glim: 'с Plimit', acoff: 'Assist control выкл.', 'acoff+glim': 'Assist control выкл.', minrate: 'с минимальной частотой', psvg: 'спонт. PS-VG', tcsp: 'спонт. TC', pspro: 'PS-PRO', vsp: 'спонт. VS', pa: 'PA (PAV+)'};
+  const secs = new Map();
   DEVICES.filter(d => d.modes && !HIDE[d.id] && myRep(d)).forEach(d => d.modes.forEach(m => {
     const seen = new Set();
-    [[m.tag, ''], ...Object.entries(m.tags || {}).map(([k, v]) => [v, k])].forEach(([t, k]) => {
-      if (!t) return; const c = st.clsMode === 'sat' ? cgroupSat(t, m) : clin ? cgroup(t, m) : core(t); if (seen.has(c)) return; seen.add(c);
-      (map[c] = map[c] || []).push({d, m, k, t});
+    [[m.tag, ''], ...Object.entries(m.tags || {}).map(([k, v]) => [v, k])].forEach(([t, o]) => {
+      if (!t) return; const c = core(t); if (seen.has(c)) return; seen.add(c);
+      const p = parse(t); if (!p) return;
+      const sk = sat ? cgroupSat(t, m) : clin ? cgroup(t, m) : p.cv + '-' + p.seq;
+      if (!secs.has(sk)) secs.set(sk, new Map());
+      const codes = secs.get(sk); if (!codes.has(c)) codes.set(c, new Map());
+      const nm = (m.en + (o ? ' (' + (lab[o] || o) + ')' : '')).replace(/\s+/g, ' ').trim();
+      const names = codes.get(c); if (!names.has(nm)) names.set(nm, []);
+      names.get(nm).push([d, m, o]);
     });
   }));
-  const keys = Object.keys(map).sort((a, b) => sat ? a.localeCompare(b) : a.localeCompare(b));
-  const lab = {sync: 'с триггером', 'ps+sync': 'с триггером и ΔPPS', cpap: 'CPAP', mcpap: 'CPAP', cpap0: 'CPAP', psync: 'с PSync', af: 'с AutoFlow', plim: 'с ограничением давления', 'af+plim': 'с AutoFlow', glim: 'с Plimit', acoff: 'Assist control выкл.', 'acoff+glim': 'Assist control выкл.', minrate: 'с минимальной частотой', psvg: 'спонт. PS-VG', tcsp: 'спонт. TC', pspro: 'PS-PRO', vsp: 'спонт. VS', pa: 'PA (PAV+)'};
+  const ORD = ['VC-CMV', 'VC-IMV', 'VC-CSV', 'PC-CMV', 'PC-IMV', 'PC-CSV'];
+  const SECN = {'VC-CMV': 'Объём · все вдохи принудительные', 'VC-IMV': 'Объём · принудительные + спонтанные', 'VC-CSV': 'Объём · спонтанные', 'PC-CMV': 'Давление · все вдохи принудительные', 'PC-IMV': 'Давление · принудительные + спонтанные', 'PC-CSV': 'Давление · все вдохи спонтанные'};
+  const GO = [TAXO.groups.CMV, TAXO.groups.IMV, TAXO.groups.BI, TAXO.groups.CSV];
+  const keys = [...secs.keys()].sort((a, b) => sat ? a.localeCompare(b) : clin ? GO.indexOf(a) - GO.indexOf(b) : ORD.indexOf(a) - ORD.indexOf(b));
+  const body = keys.map(sk => {
+    const codes = [...secs.get(sk).entries()].sort((a, b) => a[0].localeCompare(b[0]));
+    const rows = codes.map(([c, names]) => {
+      const list = [...names.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+      const nm = list.reduce((a, x) => a + x[1].length, 0);
+      const top = list.slice(0, 3).map(x => esc(x[0])).join(' · ') + (list.length > 3 ? ` и ещё ${list.length - 3}` : '');
+      return `<details class="dc cc"><summary><code>${esc(c)}</code><em>${nm}</em><span class="h">${esc(codeHint(c, !clin))}</span><span>${top}</span></summary>${list.map(([n, xs]) => `<div class="dr"><b>${esc(n)}</b><span>${byBrand(xs.map(([d, m, o]) => [d, `<button class="lnk" data-go="${esc(d.id)}|${esc(m.id)}" data-on="${esc(o)}">${esc(shortCol(d))}</button>`]))}</span></div>`).join('')}</details>`;
+    }).join('');
+    const n = codes.reduce((a, x) => a + [...x[1].values()].reduce((b, y) => b + y.length, 0), 0);
+    return `<h3 class="cs">${clin ? esc(sk) : `<code>${esc(sk)}</code> ${esc(SECN[sk] || '')}`}<small>${codes.length} ${plural(codes.length, 'код', 'кода', 'кодов')} · ${n} ${plural(n, 'режим', 'режима', 'режимов')}</small></h3>${rows}`;
+  }).join('');
   app.innerHTML = `${myNote()}<div class="chips" style="margin-bottom:12px"><button class="chip" data-cls="tax" aria-pressed="${!clin}">Таксономия 2025</button><button class="chip" data-cls="clin" aria-pressed="${clin && !sat}">Группы по Горячеву</button><button class="chip" data-cls="sat" aria-pressed="${sat}">Группы по Сатишуру</button></div>
-  <p class="lead">${sat ? 'Четыре группы по Сатишуру (2006): принудительная, принудительно-вспомогательная, вспомогательная вентиляция и адаптивные «интеллектуальные» режимы. Двухфазные режимы (BIPAP и аналоги) он относит к принудительной вентиляции, а режимы с адаптивной, оптимальной, интеллектуальной или серво-схемой — к адаптивным.' : clin ? 'Группы, принятые в русской клинической литературе (Горячев, Полупан, Савин): принудительные, спонтанные, перемежающиеся и двухуровневые режимы.' : 'Режимы, сгруппированные по коду таксономии. В одной группе режимы работают одинаково, как бы их ни называл производитель.'}</p>
-  <div class="cls">${keys.map(k => `<h3>${esc(k)}</h3><div class="an">${map[k].map(({d, m, k: o, t}) => `<button class="chip" data-go="${esc(d.id)}|${esc(m.id)}" data-on="${esc(o)}">${esc(m.en)}${o ? ' (' + esc(lab[o] || o) + ')' : ''}${clin ? ' · ' + esc(core(t)) : ''}<small>${esc(devLabel(d, m))}</small></button>`).join('')}</div>`).join('')}</div>`;
+  <p class="lead">${sat ? 'Четыре группы по Сатишуру (2006). Двухфазные режимы (BIPAP и аналоги) он относит к принудительной вентиляции, режимы с адаптивной, оптимальной, интеллектуальной или серво-схемой — к адаптивным.' : clin ? 'Группы русской клинической литературы (Горячев, Полупан, Савин): принудительные, спонтанные, перемежающиеся и двухуровневые.' : 'Режимы с одинаковым кодом работают одинаково, как бы их ни называл производитель.'} Нажмите на код — появятся названия режимов и аппараты.</p>
+  <div class="cls">${body}</div>`;
 }
 
 function viewDict() {
   const devs = DEVICES.filter(d => d.modes && !HIDE[d.id] && myRep(d));
-  const rows = Object.entries(CONCEPTS).map(([cid, c]) => {
-    const cells = devs.map(d => {
+  const blocks = Object.entries(CONCEPTS).map(([cid, c]) => {
+    const by = new Map();
+    devs.forEach(d => {
       const names = new Set(); d.modes.forEach(m => m.set.forEach(s => { if (s.c === cid) names.add(s.en + (s.ru && s.ru !== s.en ? ' / ' + s.ru : '')); }));
-      return `<td data-l="${esc(devCol(d))}">${names.size ? esc([...names].join(', ')) : '—'}</td>`;
+      if (!names.size) return;
+      const k = [...names].join(', ');
+      if (!by.has(k)) by.set(k, []);
+      by.get(k).push(d);
     });
-    if (cells.every(x => x.endsWith('>—</td>'))) return '';
-    return `<tr><td class="sc" data-l="Параметр">${esc(c.name)}${c.note ? `<span class="n">${esc(c.note)}</span>` : ''}</td>${cells.join('')}</tr>`;
+    if (!by.size) return '';
+    const gs = [...by.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    const nd = gs.reduce((a, g) => a + g[1].length, 0);
+    const fq = new Map(); gs.forEach(([k, ds]) => k.split(', ').forEach(x => fq.set(x, (fq.get(x) || 0) + ds.length)));
+    const tops = [...fq.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    const top = tops.slice(0, 4).map(esc).join(' · ') + (tops.length > 4 ? ` и ещё ${tops.length - 4}` : '');
+    return `<details class="dc"><summary><b>${esc(c.name)}</b><span>${top}</span></summary>${c.note ? `<p class="n">${esc(c.note)}</p>` : ''}${gs.map(([k, ds]) => `<div class="dr"><b>${esc(k)}</b><span>${byBrand(ds.map(d => [d, esc(shortCol(d))]))}</span></div>`).join('')}<p class="dn">${gs.length} ${plural(gs.length, 'вариант', 'варианта', 'вариантов')} названия на ${nd} ${plural(nd, 'аппарате', 'аппаратах', 'аппаратах')}</p></details>`;
   }).join('');
-  app.innerHTML = `${myNote()}<p class="lead">Одна и та же по смыслу настройка называется на разных аппаратах по-разному. Через «/» — английский и русский интерфейс.</p><div class="scroll"><table class="stack"><thead><tr><th>Параметр</th>${devs.map(d => `<th>${esc(devCol(d))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  app.innerHTML = `${myNote()}<p class="lead">Одна и та же по смыслу настройка называется на разных аппаратах по-разному. Нажмите на параметр — появятся все названия и аппараты, где они встречаются. Через «/» — английский и русский интерфейс.</p><div class="dict">${blocks}</div>`;
 }
 
 function viewHelp() {
@@ -418,7 +554,7 @@ function viewHelp() {
   <h3>Клинические группы</h3><p>По Горячеву:</p><ul class="tips">${Object.values(TAXO.groups).map(v => `<li>${esc(v)}</li>`).join('')}</ul><p>По Сатишуру:</p><ul class="tips">${Object.values(TAXO.groupsSat).map(v => `<li>${esc(v)}</li>`).join('')}</ul>
   <h3>Термины: английский → русский</h3>
   <div class="scroll"><table class="stack"><thead><tr><th>Английский</th><th>Русский</th></tr></thead><tbody>${terms.map(([a, b]) => `<tr><td class="sc" data-l="Английский">${esc(a)}</td><td data-l="Русский">${esc(b)}</td></tr>`).join('')}</tbody></table></div>
-  <h3>Метки достоверности</h3><ul class="tips"><li><b>Класс указан в статье 2025</b> — режим этого аппарата или его прямой аналог разобран в статье.</li><li><b>Класс указан в руководстве</b> — производитель сам указал тип (например, PC-IMV у Hamilton), подтип добавлен по правилам статьи.</li><li><b>Выведено по правилам — проверить</b> — класс определён по описанию в руководстве, его стоит сверить с поведением аппарата.</li></ul>
+  <h3>Откуда код режима</h3><p>Под кодом указано: «${CLS_NAME}» и откуда взят код.</p><ul class="tips"><li><b>код приведён в статье</b> — режим этого аппарата или его прямой аналог разобран в статье 2025 г.</li><li><b>код по описанию в руководстве</b> — производитель сам указал тип (например, PC-IMV у Hamilton), подтип добавлен по правилам статьи.</li><li><b>код определён по описанию режима</b> — класс выведен по правилам статьи из описания в руководстве; при сомнении сверьте с поведением аппарата.</li></ul>
   <h3>Класс аппарата и сложность режима</h3>
   <p>${meter(4, 4)}<b>Класс аппарата</b> — четыре ступени: базовый, средний, высокий, экспертный. Нажмите «почему» под выбором модели, чтобы увидеть, на чём основана оценка. ${esc(TIER_RULE)}</p>
   <p>${meter(3, 3, 'sm lv3')}<b>Сложность режима</b> — считается по коду режима и меняется вместе с опциями:</p>
@@ -426,7 +562,9 @@ function viewHelp() {
   <h3>Офлайн-версия для iPhone</h3>
   <p>Ссылка на claude.ai без сети не открывается. Для работы в операционной без сети есть офлайн-версия: тот же справочник, выложенный на обычный сайт (например, бесплатный GitHub Pages) и установленный на экран «Домой».</p>
   <ul class="tips"><li>Откройте адрес офлайн-версии в Safari при наличии сети.</li><li>Поделиться → «На экран „Домой“» → Добавить.</li><li>Запустите с иконки один раз при наличии сети — приложение сохранится в памяти телефона и дальше работает без сети.</li><li>Когда выходит новая версия, при запуске с сетью внизу появится кнопка «Обновить».</li></ul>
-  <p class="empty"><span id="pwa-ver">офлайн-версия 465ab4b16f</span></p>
+  <p class="empty"><span id="pwa-ver">офлайн-версия e142ac2ac5</span></p>
+  <details class="hx"><summary><h3>Что сверить у постели (${CHECKS.length})</h3></summary><p>Места, где класс режима, русская подпись или тревога выведены по описанию в руководстве, а не прямо из него. Те же пункты — свёрнуто внизу карточки режима и раздела тревог. Проверили на аппарате — напишите через «Нашли ошибку?».</p>${[...new Set(CHECKS.map(c => c.dev))].map(id => { const d = devById(id); if (!d) return ''; return `<div class="dr"><b>${esc(MERGED[id] || d.name)}</b><span>${CHECKS.filter(c => c.dev === id).map(c => `<i>${esc(CHECK_K[c.k])}:</i> ${esc(c.t)}${c.test ? ` <i>Проверка:</i> ${esc(c.test)}` : ''}`).join('<br>')}</span></div>`; }).join('')}</details>
+  <details class="hx"><summary><h3>Что нового</h3></summary><ul class="tips">${CHANGES.map(([v, t]) => `<li><b>${esc(v)}</b> — ${esc(t)}</li>`).join('')}</ul></details>
   <h3>Источники</h3><ul class="tips">
     <li>Fajardo-Campoverdi A., Mireles-Cabodevila E., Medina A. и др. Update of the taxonomy of mechanical ventilation modes. Medicina Intensiva, 2025. doi:10.1016/j.medine.2025.502211.</li>
     <li>Chatburn R.L., Hatipoğlu U. Respiratory Care, 2024 — о резервной вентиляции в PSV.</li>
@@ -439,6 +577,9 @@ function viewHelp() {
 }
 
 // ---------- Инструменты: переводчик, асинхронии, калькуляторы ----------
+st.live = Object.assign({mode: 'vcac', vt: 450, pinsp: 15, ps: 8, peep: 5, phigh: 20, rate: 15, ti: 1.0, ets: 25, trig: 1, C: 50, R: 10, eff: 0, effRate: 16, kg: 70}, load('live') || {});
+st.quiz = Object.assign({type: 'mix', q: null, ans: null, hint: false, stats: {n: 0, ok: 0, streak: 0, best: 0}, recent: []}, load('quiz') || {}); st.quiz.q = null; st.quiz.ans = null;
+st.cmp = Object.assign({a: {dev: 'savina300', mode: null, on: {}}, b: {dev: 'c3', mode: null, on: {}}, active: true, stiff: false, zoom: false}, load('cmp') || {});
 st.tool = Object.assign({tab: 'tr', src: 'sv800', srcMode: null, dst: 'aisys', dstMode: null, v: {}, c: {sex: 'm'}}, load('tool') || {});
 const num = x => { const v = parseFloat(String(x ?? '').replace(',', '.')); return isFinite(v) ? v : null; };
 const fmt = (x, d = 0) => x == null || !isFinite(x) ? '—' : (Math.round(x * 10 ** d) / 10 ** d).toLocaleString('ru-RU', {maximumFractionDigits: d});
@@ -524,6 +665,278 @@ function trCands(sm, dd) {
 }
 const OPTLAB = {psvg: 'спонт. PS-VG', tcsp: 'спонт. TC', pspro: 'PS-PRO', vsp: 'спонт. VS', pa: 'PA (PAV+)', glim: 'с Plimit', acoff: 'Assist control выкл.', minrate: 'с минимальной частотой', af: 'с AutoFlow', plim: 'с ограничением давления', sync: 'с триггером', 'ps+sync': 'с триггером и ΔPPS', psync: 'с PSync', cpap: 'CPAP', cpap0: 'CPAP', mcpap: 'CPAP', trc: 'с TRC', atrc: 'с ATRC'};
 
+function cmpSide(k) {
+  const S = st.cmp[k], rd = readyDevs().length ? readyDevs() : DEVICES.filter(d => d.modes);
+  let d = rd.find(x => x.id === S.dev) || rd[k === 'a' ? 0 : Math.min(1, rd.length - 1)]; S.dev = d.id;
+  const m = d.modes.find(x => x.id === S.mode && x.tag) || d.modes.find(x => x.tag); if (m.id !== S.mode) { S.mode = m.id; S.on = {}; }
+  return {d, m, t: tagOf(m, S.on), on: S.on};
+}
+function cmpRows(A, B) {
+  const pa = parse(A.t), pb = parse(B.t);
+  const sch = (p, x) => x && TAXO.scheme[x] ? `${x} — ${TAXO.scheme[x][0]}` : '—';
+  const rows = [
+    ['Код', A.t, B.t],
+    ['Управляемый параметр', pa.cv + ' — ' + (pa.cv === 'VC' ? 'объём' : 'давление'), pb.cv + ' — ' + (pb.cv === 'VC' ? 'объём' : 'давление')],
+    ['Согласование вдохов', pa.seq + (pa.imv ? `(${pa.imv})` : '') + ' — ' + {CMV: 'все вдохи принудительные', IMV: 'принудительные + спонтанные', CSV: 'все вдохи спонтанные'}[pa.seq], pb.seq + (pb.imv ? `(${pb.imv})` : '') + ' — ' + {CMV: 'все вдохи принудительные', IMV: 'принудительные + спонтанные', CSV: 'все вдохи спонтанные'}[pb.seq]],
+    [pa.seq === 'CSV' && pb.seq === 'CSV' ? 'Управление вдохами' : 'Управление принудительными', sch(pa, pa.seq === 'CSV' ? null : pa.a) , sch(pb, pb.seq === 'CSV' ? null : pb.a)],
+    ['Управление спонтанными', sch(pa, pa.seq === 'CSV' ? pa.a : pa.b), sch(pb, pb.seq === 'CSV' ? pb.a : pb.b)],
+    ['Сложность', LVL_NAMES[modeLevel(A.t, A.m)], LVL_NAMES[modeLevel(B.t, B.m)]],
+    ['По Горячеву', cgroup(A.t, A.m), cgroup(B.t, B.m)],
+    ['По Сатишуру', cgroupSat(A.t, A.m), cgroupSat(B.t, B.m)],
+  ];
+  if (pa.v || pb.v) rows.splice(5, 0, ['Разновидность', pa.v ? `[${pa.v}]` : '—', pb.v ? `[${pb.v}]` : '—']);
+  if (pa.seq === 'CSV' && pb.seq === 'CSV') rows.splice(3, 1);
+  return rows.filter(r => !(r[1] === '—' && r[2] === '—'));
+}
+function cmpSummary(A, B) {
+  const pa = parse(A.t), pb = parse(B.t);
+  if (core(A.t) === core(B.t)) return `<p class="cmpsum same">Код одинаковый — <b>${esc(core(A.t))}</b>: режимы работают одинаково, разные только названия${A.t !== B.t ? ' и разновидность' : ''}. Отличия могут быть в деталях: названиях и диапазонах настроек, отсчёте давления (от нуля или над PEEP).</p>`;
+  const out = [];
+  if (pa.cv !== pb.cv) out.push(`в A аппарат задаёт <b>${pa.cv === 'VC' ? 'объём' : 'давление'}</b>, в B — <b>${pb.cv === 'VC' ? 'объём' : 'давление'}</b>`);
+  if (pa.seq !== pb.seq || pa.imv !== pb.imv) out.push(`согласование вдохов: <b>${esc(pa.seq + (pa.imv ? `(${pa.imv})` : ''))}</b> против <b>${esc(pb.seq + (pb.imv ? `(${pb.imv})` : ''))}</b>`);
+  const sn = x => x && TAXO.scheme[x] ? TAXO.scheme[x][0].replace(/\s*\(.*\)/, '') : 'нет';
+  const mA = pa.seq === 'CSV' ? null : pa.a, mB = pb.seq === 'CSV' ? null : pb.a, sA = pa.seq === 'CSV' ? pa.a : pa.b, sB = pb.seq === 'CSV' ? pb.a : pb.b;
+  const SH = {s: 'оператор задаёт значения, аппарат их точно выполняет', d: 'внутри вдоха аппарат может перейти с объёма на давление и обратно', a: 'между вдохами аппарат подбирает давление под целевой объём', r: 'давление вдоха пропорционально усилию пациента или другому сигналу', b: 'поддержка случайно меняется от вдоха к вдоху', o: 'аппарат сам выбирает частоту и объём по модели', i: 'аппарат сам меняет настройки по правилам'};
+  if (mA && mB && mA !== mB) out.push(`принудительные вдохи: в A — <b>${sn(mA)}</b> управление (${SH[mA] || ''}), в B — <b>${sn(mB)}</b> (${SH[mB] || ''})`);
+  if (sA && sB && sA !== sB) out.push(`спонтанные вдохи: в A — <b>${sn(sA)}</b>, в B — <b>${sn(sB)}</b> управление`);
+  if ((pa.v || '') !== (pb.v || '')) out.push(`разновидность: <b>${esc(pa.v || 'нет')}</b> против <b>${esc(pb.v || 'нет')}</b>`);
+  return `<p class="cmpsum">Режимы разные: ${out.join('; ')}.</p>`;
+}
+function cmpSets(A, B) {
+  const by = (m) => { const r = new Map(); m.set.forEach(s => { const k = s.c === 'ie' ? 'ti' : s.c || ('_' + s.en); if (!r.has(k)) r.set(k, []); r.get(k).push(s); }); return r; };
+  const ma = by(A.m), mb = by(B.m), keys = [...new Set([...ma.keys(), ...mb.keys()])];
+  const order = Object.keys(CONCEPTS);
+  keys.sort((x, y) => { const ix = order.indexOf(x), iy = order.indexOf(y); return (ix < 0 ? 999 : ix) - (iy < 0 ? 999 : iy); });
+  const cell = (xs) => xs ? xs.map(s => `<b>${esc(sname(s))}</b>${s.what ? `<span>${esc(s.what)}</span>` : ''}`).join('') : '<em>нет</em>';
+  return `<div class="cset"><div class="csr sh"><div>Параметр</div><div>A</div><div>B</div></div>${keys.map(k => `<div class="csr${!ma.has(k) || !mb.has(k) ? ' only' : ''}"><div class="cn">${esc(k === 'ti' ? 'Время вдоха / I:E' : CONCEPTS[k] ? CONCEPTS[k].name : '—')}</div><div class="cv" data-l="A">${cell(ma.get(k))}</div><div class="cv" data-l="B">${cell(mb.get(k))}</div></div>`).join('')}</div>`;
+}
+function viewCmp() {
+  const C = st.cmp, A = cmpSide('a'), B = cmpSide('b');
+  save('cmp', C);
+  const pick = (k, X) => {
+    const modeOpts = X.d.modes.filter(m => m.tag).map(m => `<option value="${esc(m.id)}" ${m.id === X.m.id ? 'selected' : ''}>${esc(m.en)} · ${esc(m.tag)}</option>`).join('');
+    const opts = (X.m.opts || []).map(o => `<label class="opt"><input type="checkbox" data-copt="${k}|${o}" ${X.on[o] ? 'checked' : ''}>${esc(OPTIONS[o].label)}</label>`).join('');
+    return `<div class="cpick"><span class="cab">${k.toUpperCase()}</span><label class="fld"><span>Аппарат</span><select data-cs="${k}|dev">${devOpt(X.d.id)}</select></label><label class="fld"><span>Режим</span><select data-cs="${k}|mode">${modeOpts}</select></label>${opts ? `<div class="opts">${opts}</div>` : ''}</div>`;
+  };
+  const sim = X => { const res = SIM.run(SIM.specFromTag(X.t, X.m, {active: C.active, stiff: C.stiff})); return {res, sp: SIM.specFromTag(X.t, X.m, {active: C.active, stiff: C.stiff})}; };
+  const sa = sim(A), sb = sim(B);
+  const svg = (X, s) => `<div class="cplot"><div class="ctl"><span class="cab">${X === A ? 'A' : 'B'}</span>${esc(X.m.en)} <small>${esc(shortCol(X.d))} · ${esc(X.t)}</small></div><div class="scope"><svg data-sim='${esc(JSON.stringify({tag: X.t, m: {bi: X.m.bi, aprv: X.m.aprv, psHigh: X.m.psHigh, hfo: X.m.hfo, noPS: X.m.noPS, noSync: X.m.noSync}, active: C.active, stiff: C.stiff, zoom: !!(C.zoom && C.active), grp: 'cmp', passiveNote: 'Пациент не дышит — вдохов нет'}))}' role="img" aria-label="Кривые режима ${X === A ? 'A' : 'B'}"></svg></div><p class="simnote">${esc(simCaption(s.sp, s.res, X.m))}</p></div>`;
+  const rows = cmpRows(A, B);
+  app.innerHTML = `${toolSeg()}${myNote()}
+  <p class="lead">Выберите два режима — с одного аппарата или с разных. Кривые построены на одной модели лёгких и в одном масштабе.</p>
+  <div class="cpicks">${pick('a', A)}<button class="chip cswap" data-cswap="1" aria-label="Поменять местами">⇅ Поменять</button>${pick('b', B)}</div>
+  ${cmpSummary(A, B)}
+  <div class="ctab">${rows.map(([n, x, y]) => `<div class="ctr${x !== y ? ' cdf' : ''}"><div class="cn">${esc(n)}</div><div data-l="A">${esc(x)}</div><div data-l="B">${esc(y)}</div></div>`).join('')}</div>
+  <h3>Кривые</h3>
+  <div class="simctl"><label class="opt"><input type="checkbox" data-cmpsim="active" ${C.active ? 'checked' : ''}>Пациент дышит сам</label><label class="opt"><input type="checkbox" data-cmpsim="stiff" ${C.stiff ? 'checked' : ''}>Лёгкие жёстче с 7-й секунды</label>${C.active ? `<label class="opt"><input type="checkbox" data-cmpsim="zoom" ${C.zoom ? 'checked' : ''}>Лупа: начало вдоха пациента</label>` : ''}</div>
+  <div class="c2">${svg(A, sa)}${svg(B, sb)}</div>
+  <div class="legend"><span><i style="background:var(--red)"></i>принудительные вдохи</span><span><i style="background:var(--blue)"></i>спонтанные вдохи</span><span><i style="background:var(--amber);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>вдох запустил пациент</span></div>
+  <h3>Как работает</h3>
+  <div class="c2"><div><span class="cab">A</span> <b>${esc(A.m.en)}</b><p>${esc(A.m.how)}</p></div><div><span class="cab">B</span> <b>${esc(B.m.en)}</b><p>${esc(B.m.how)}</p></div></div>
+  <h3>Настройки</h3><p class="lead" style="margin-bottom:6px">Строки выровнены по смыслу параметра. Жёлтым — параметр есть только в одном из режимов.</p>
+  ${cmpSets(A, B)}
+  <div class="chips" style="margin-top:16px"><button class="chip" data-go="${esc(A.d.id)}|${esc(A.m.id)}" data-on="${esc(Object.keys(A.on).filter(k => A.on[k]).join('+'))}">Открыть A: ${esc(A.m.en)}</button><button class="chip" data-go="${esc(B.d.id)}|${esc(B.m.id)}" data-on="${esc(Object.keys(B.on).filter(k => B.on[k]).join('+'))}">Открыть B: ${esc(B.m.en)}</button></div>`;
+}
+// ---------- Живой симулятор ----------
+const LV_MODES = [
+  {id: 'vcac', name: 'VC-AC', sub: 'объём', tag: 'VC-CMVs', use: ['vt', 'peep', 'rate', 'ti', 'trig']},
+  {id: 'pcac', name: 'PC-AC', sub: 'давление', tag: 'PC-CMVs', use: ['pinsp', 'peep', 'rate', 'ti', 'trig']},
+  {id: 'prvc', name: 'PRVC / AutoFlow', sub: 'адаптивный', tag: 'PC-CMVa', use: ['vt', 'peep', 'rate', 'ti', 'trig']},
+  {id: 'simvp', name: 'SIMV (PC) + PS', sub: '', tag: 'PC-IMV(1)s,s', use: ['pinsp', 'ps', 'peep', 'rate', 'ti', 'trig', 'ets']},
+  {id: 'simvv', name: 'SIMV (VC) + PS', sub: '', tag: 'VC-IMV(1)s,s', use: ['vt', 'ps', 'peep', 'rate', 'ti', 'trig', 'ets']},
+  {id: 'psv', name: 'CPAP + PS', sub: 'спонтанный', tag: 'PC-CSVs', use: ['ps', 'peep', 'trig', 'ets']},
+  {id: 'bipap', name: 'BIPAP / BiLevel', sub: 'двухуровневый', tag: 'PC-IMV(1)s,s', m: {bi: true}, use: ['phigh', 'peep', 'rate', 'ti', 'ps', 'trig']},
+];
+const LV_P = {
+  vt: {n: 'Vt — дыхательный объём', u: 'мл', min: 150, max: 900, step: 10},
+  pinsp: {n: 'Pinsp — давление вдоха над PEEP', u: 'смH2O', min: 5, max: 35, step: 1},
+  phigh: {n: 'Phigh — верхний уровень', u: 'смH2O', min: 8, max: 35, step: 1},
+  ps: {n: 'PS — поддержка давлением', u: 'смH2O', min: 0, max: 25, step: 1},
+  peep: {n: 'PEEP', u: 'смH2O', min: 0, max: 20, step: 1},
+  rate: {n: 'ЧД аппарата', u: '/мин', min: 4, max: 40, step: 1},
+  ti: {n: 'Ti — время вдоха', u: 'с', min: 0.4, max: 3, step: 0.1},
+  ets: {n: 'ETS — окончание вдоха PS', u: '% пика потока', min: 5, max: 70, step: 5},
+  trig: {n: 'Триггер (усилие для запуска)', u: 'смH2O', min: 0.3, max: 6, step: 0.1},
+  C: {n: 'C — податливость', u: 'мл/смH2O', min: 10, max: 100, step: 1},
+  R: {n: 'R — сопротивление', u: 'смH2O/л/с', min: 4, max: 40, step: 1},
+  eff: {n: 'Усилие вдоха пациента (Pmus)', u: 'смH2O', min: 0, max: 15, step: 0.5},
+  effRate: {n: 'Частота попыток пациента', u: '/мин', min: 6, max: 40, step: 1},
+  kg: {n: 'Идеальная масса тела', u: 'кг', min: 3, max: 100, step: 1},
+};
+const LV_PRESETS = {norm: ['Здоровые лёгкие', {C: 55, R: 8}], ards: ['ОРДС', {C: 25, R: 12}], copd: ['ХОБЛ, бронхоспазм', {C: 60, R: 28}], obese: ['Ожирение', {C: 32, R: 14}]};
+function lvRun() {
+  const L = st.live, M = LV_MODES.find(x => x.id === L.mode) || LV_MODES[0];
+  const sp = SIM.specFromTag(M.tag, M.m || {}, {active: L.eff > 0, stiff: false});
+  Object.assign(sp, {vt: L.vt / 1000, dp: L.pinsp, ps: L.ps, peep: L.peep, rate: L.rate, ti: L.ti, ets: L.ets / 100, trigThr: L.trig, C: L.C / 1000, R: L.R, effAmps: [L.eff], effPeriod: 60 / L.effRate, effDur: Math.min(0.9, 0.55 * 60 / L.effRate), dur: 14});
+  if (M.m && M.m.bi) Object.assign(sp, {phigh: Math.max(L.phigh, L.peep + 1), plow: L.peep, thighX: L.ti, tlowX: Math.max(0.3, 60 / L.rate - L.ti)});
+  return {M, sp, res: SIM.run(sp)};
+}
+function lvCycles(res) {
+  if (res.level) { const out = []; for (let k = 1; k < res.level.length; k++) if (res.level[k] > res.level[k - 1]) out.push({t: res.t[k], cls: 'm', hi: true}); return out; }
+  return res.breaths.filter(b => !b.sync);
+}
+function lvStats(res, L, M) {
+  const B = lvCycles(res).filter(b => b.t > 1.5), dt = res.t[1] - res.t[0], idx = t => Math.round(t / dt);
+  const per = [];
+  for (let k = 0; k < B.length; k++) {
+    const a = idx(B[k].t), z = k + 1 < B.length ? idx(B[k + 1].t) : res.t.length - 1;
+    if (k + 1 >= B.length) break;
+    let e = a;
+    if (B[k].hi) { while (e < z && res.level[e] === res.level[a]) e++; e = Math.max(a, e - 1); } else { e = a + 1; while (e < z && res.ph[e] !== 'e') e++; }
+    const pk = Math.max(...res.p.slice(a, e + 1));
+    per.push({cls: B[k].cls, t: B[k].t, vt: Math.max(...res.v.slice(a, e + 1)) - res.v[a], pk, pend: res.p[Math.max(a, e - 1)], fend: res.f[Math.max(a, e - 1)], vEndExp: res.v[z], fEndExp: res.f[z - 1], ti: (e - a) * dt, ttot: (z - a) * dt});
+  }
+  const span = res.t[res.t.length - 1] - 1.5, n = B.length, rr = n / span * 60;
+  const last = per.filter(x => x.cls !== 's').pop() || per[per.length - 1];
+  const vtAll = per.length ? per.reduce((a, x) => a + x.vt, 0) / per.length : 0;
+  const mv = per.reduce((a, x) => a + x.vt, 0) / Math.max(1, per.length) * rr / 1000;
+  const autoPEEP = Math.max(0, ...lvCycles(res).filter(b => b.t > 3 && b.cls !== 's').map(b => res.v[idx(b.t)] / L.C));
+  const peak = Math.max(...res.p.filter((_, k) => res.t[k] > 1.5));
+  const pplat = last ? (Math.abs(last.fend) < 3 ? last.pend : null) : null;
+  return {per, last, rr, vt: last ? last.vt : 0, vtAll, mv, autoPEEP, peak, pplat, dp: pplat != null ? pplat - L.peep : null};
+}
+function lvLoops(res, st0) {
+  const B = lvCycles(res).filter(b => b.t > 3 && b.cls !== 's'); if (B.length < 2) return '';
+  const dt = res.t[1] - res.t[0], a = Math.round(B[B.length - 2].t / dt), z = Math.round(B[B.length - 1].t / dt);
+  const P = res.p.slice(a, z + 1), F = res.f.slice(a, z + 1), V = res.v.slice(a, z + 1), lo = res.level ? Math.min(...res.level) : 0, PH = res.ph.slice(a, z + 1).map((c, k) => res.level ? (res.level[a + k] > lo || c !== 'e' ? 'm' : 'e') : c);
+  const W = 340, H = 250, Lm = 40, Bm = 24, T = 8, Rm = 8;
+  const plot = (xs, ys, xl, yl, x0, x1, y0, y1) => {
+    const X = x => Lm + (x - x0) / (x1 - x0) * (W - Lm - Rm), Y = y => T + (y1 - y) / (y1 - y0) * (H - T - Bm);
+    let g = `<rect x="${Lm}" y="${T}" width="${W - Lm - Rm}" height="${H - T - Bm}" fill="var(--panel)"/>`;
+    if (y0 < 0 && y1 > 0) g += `<line x1="${Lm}" x2="${W - Rm}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mut)"/>`;
+    g += `<text x="${Lm - 4}" y="${T + 10}" text-anchor="end" class="tk">${Math.round(y1)}</text><text x="${Lm - 4}" y="${H - Bm}" text-anchor="end" class="tk">${Math.round(y0)}</text><text x="${Lm}" y="${H - 6}" class="tk">${Math.round(x0)}</text><text x="${W - Rm}" y="${H - 6}" text-anchor="end" class="tk">${Math.round(x1)} ${xl}</text><text x="${Lm + 5}" y="${T + 13}" class="pn">${yl}</text>`;
+    let seg = null; const segs = []; PH.forEach((c, k) => { const ins = c !== 'e'; if (!seg || seg.i !== ins) { seg = {i: ins, a: k, b: k}; segs.push(seg); } else seg.b = k; });
+    segs.forEach(sg => { let d = ''; for (let k = Math.max(0, sg.a - 1); k <= sg.b; k++) d += (d ? 'L' : 'M') + X(xs[k]).toFixed(1) + ' ' + Y(ys[k]).toFixed(1); g += `<path d="${d}" fill="none" stroke="${sg.i ? 'var(--red)' : 'var(--ink)'}" stroke-width="2.2" stroke-linejoin="round"/>`; });
+    return `<svg viewBox="0 0 ${W} ${H}" class="loop">${g}</svg>`;
+  };
+  const pmin = Math.min(0, Math.floor(Math.min(...P) - 1)), pmax = Math.ceil((Math.max(...P) + 3) / 5) * 5, vmax = Math.ceil((Math.max(...V) + 30) / 100) * 100, vmin = Math.min(0, Math.floor(Math.min(...V) / 50) * 50), fa = Math.ceil((Math.max(...F.map(Math.abs)) + 5) / 20) * 20;
+  return `<div class="loops"><div><div class="lbl">Давление — объём</div>${plot(P, V, 'смH2O', 'V, мл', pmin, pmax, vmin, vmax)}</div><div><div class="lbl">Объём — поток</div>${plot(V, F, 'мл', 'V′, л/мин', vmin, vmax, -fa, fa)}</div></div>`;
+}
+function lvOut() {
+  const box = document.getElementById('lvout'); if (!box) return;
+  const L = st.live, {M, sp, res} = lvRun(), S = lvStats(res, L, M);
+  const tau = L.R * L.C / 1000, te = 60 / L.rate - L.ti;
+  const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : String(Math.round(v * 10 ** d) / 10 ** d).replace('.', ',');
+  const vtkg = S.vt / L.kg;
+  const cells = [
+    ['Ppeak', fmt(S.peak), 'смH2O', S.peak > 35 ? 'bad' : S.peak > 30 ? 'warn' : ''],
+    ['Pplat', fmt(S.pplat), 'смH2O', S.pplat > 30 ? 'bad' : S.pplat > 27 ? 'warn' : ''],
+    ['ΔP (Pplat − PEEP)', fmt(S.dp), 'смH2O', S.dp > 15 ? 'bad' : S.dp > 13 ? 'warn' : ''],
+    ['Vt', fmt(S.vt), 'мл', ''],
+    ['Vt / кг ИМТ', fmt(vtkg, 1), 'мл/кг', vtkg > 8 ? 'bad' : vtkg > 6.5 ? 'warn' : ''],
+    ['MV', fmt(S.mv, 1), 'л/мин', ''],
+    ['ЧД общая', fmt(S.rr), '/мин', ''],
+    ['ауто-PEEP', fmt(S.autoPEEP, 1), 'смH2O', S.autoPEEP > 2 ? 'bad' : S.autoPEEP > 0.7 ? 'warn' : ''],
+    ['τ = R·C', fmt(tau, 2), 'с', ''],
+  ];
+  const notes = [];
+  if (!res.breaths.length) notes.push(M.id === 'psv' ? 'В CPAP + PS аппарат сам вдохов не даёт — добавьте усилие пациента. На настоящем аппарате сработает тревога апноэ и резервная вентиляция.' : 'Вдохов нет.');
+  if (te > 0 && te < 3 * tau && M.id !== 'psv') notes.push(`Время выдоха ${fmt(te, 1)} с меньше 3τ (${fmt(3 * tau, 1)} с) — лёгкие не успевают опорожниться: поток выдоха не доходит до нуля, растёт ауто-PEEP. Уменьшите ЧД или Ti.`);
+  if (S.pplat > 30) notes.push('Pplat выше 30 смH2O — риск баротравмы; при ОРДС снижают Vt до 6 мл/кг и ниже.');
+  if (S.dp > 15) notes.push('Движущее давление (ΔP) выше 15 смH2O — связано с худшими исходами при ОРДС.');
+  if (S.pplat == null && S.last && M.id !== 'psv') notes.push('К концу вдоха поток не упал до нуля — Pplat по кривым не определить (нужна инспираторная пауза), давление в альвеолах ниже Ppeak.');
+  if (L.eff > 0 && L.trig > L.eff * 0.8) notes.push('Порог триггера близок к силе усилия пациента — часть попыток не запускает вдох (неэффективные попытки).');
+  if (['vcac', 'simvv'].includes(M.id) && L.eff >= 6) notes.push('Сильное усилие при объёмном вдохе: давление «проваливается» на вдохе — недостаточный поток.');
+  box.querySelector('.lvmon').innerHTML = cells.map(([n, v, u, c]) => `<div class="lvc ${c}"><span>${esc(n)}</span><b>${v}</b><small>${esc(u)}</small></div>`).join('');
+  box.querySelector('.lvmini').innerHTML = cells.filter(c => ['Ppeak', 'Pplat', 'Vt', 'ауто-PEEP'].includes(c[0])).map(([n, v, u, c]) => `<span class="${c}">${esc(n)} <b>${v}</b></span>`).join('');
+  box.querySelector('.lvnotes').innerHTML = notes.length ? `<ul class="tips">${notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const svg = box.querySelector('svg.lvsvg');
+  const mob = window.innerWidth <= 760;
+  SIM.draw(svg, res, {note: res.breaths.length || res.level ? '' : 'Вдохов нет', h: mob ? Math.min(270, Math.round(window.innerHeight * 0.31)) : null});
+  box.querySelector('.lvloops').innerHTML = lvLoops(res);
+  save('live', L);
+}
+function viewLive() {
+  const L = st.live, M = LV_MODES.find(x => x.id === L.mode) || LV_MODES[0];
+  const sl = k => { const d = LV_P[k], v = L[k]; return `<label class="lvs"><span>${esc(d.n)}${k === 'peep' && M.m && M.m.bi ? ' (Plow)' : ''}</span><b data-lvv="${k}">${String(v).replace('.', ',')} <small>${esc(d.u)}</small></b><input type="range" data-lv="${k}" min="${d.min}" max="${d.max}" step="${d.step}" value="${v}"></label>`; };
+  app.innerHTML = `${toolSeg()}
+  <p class="lead">Меняйте настройки аппарата и свойства лёгких — кривые, петли и показатели пересчитываются сразу. Модель упрощённая (одна камера, линейные R и C), числа ориентировочные.</p>
+  <div class="chips">${LV_MODES.map(x => `<button class="chip" data-lvm="${x.id}" aria-pressed="${x.id === M.id}">${esc(x.name)}</button>`).join('')}</div>
+  <div class="lvgrid" id="lvout">
+    <div class="lvstick"><div class="lvmini"></div><div class="scope"><svg class="lvsvg" role="img" aria-label="Кривые давления, потока и объёма"></svg></div></div>
+    <div class="lvmon"></div>
+    <div class="lvpanel"><div class="lbl">Аппарат · ${esc(M.tag)}${M.m && M.m.bi ? ' (двухуровневый)' : ''}</div>${M.use.map(sl).join('')}
+      <div class="lbl" style="margin-top:14px">Пациент</div>
+      <div class="chips" style="margin-bottom:6px">${Object.entries(LV_PRESETS).map(([k, [n]]) => `<button class="chip" data-lvpre="${k}">${esc(n)}</button>`).join('')}</div>
+      ${['C', 'R', 'eff', 'effRate', 'kg'].map(sl).join('')}<button class="lnk" data-tool="calc" data-anchor-to="c-pbw">Рассчитать массу по росту →</button></div>
+    <div class="lvnotes"></div>
+    <div class="lvloops"></div>
+  </div>`;
+  const top = document.querySelector('.top'); if (top) document.getElementById('lvout').style.setProperty('--toph', top.offsetHeight + 'px');
+  lvOut();
+}
+// ---------- Тренажёр ----------
+const QZ_CURVES = [
+  {t: 'VC-CMVs', hint: 'Поток на вдохе постоянный («прямоугольный»), давление нарастает к концу вдоха — аппарат задаёт объём и поток. Все вдохи одинаковые.'},
+  {t: 'PC-CMVs', hint: 'Давление на вдохе — плоская «полка» одной и той же высоты, поток в начале вдоха максимальный и затем убывает. Все вдохи одинаковой длительности.'},
+  {t: 'PC-CMVa', hint: 'Форма как при управлении давлением (полка давления, убывающий поток), но высота полки меняется от вдоха к вдоху — аппарат подбирает давление под целевой объём.'},
+  {t: 'PC-CSVs', active: true, hint: 'Каждый вдох запускает пациент, интервалы и длительность вдохов разные; вдох заканчивается, когда поток упал до порога, — поддержка давлением.'},
+  {t: 'PC-IMV(1)s,s', active: true, hint: 'Два вида вдохов: принудительные по давлению с одинаковым временем вдоха и между ними спонтанные вдохи с поддержкой, разной длительности, — SIMV по давлению.'},
+  {t: 'VC-IMV(1)s,s', active: true, hint: 'Принудительные вдохи с постоянным потоком (объём) и между ними спонтанные вдохи с поддержкой давлением — SIMV по объёму.'},
+];
+const qzPick = a => a[Math.floor(Math.random() * a.length)];
+const qzShuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function qzDist(a, b) { const p = parse(a), q = parse(b); if (!p || !q) return 9; return (p.cv !== q.cv) + (p.seq !== q.seq || p.imv !== q.imv) + (p.a !== q.a) + ((p.b || '') !== (q.b || '')) + ((p.v || '') !== (q.v || '')); }
+function qzNew() {
+  const Q = st.quiz, types = Q.type === 'mix' ? ['name', 'name', 'curve', 'async'] : [Q.type];
+  const type = qzPick(types);
+  let q = null;
+  for (let tries = 0; tries < 20 && !q; tries++) {
+    if (type === 'name') {
+      const devs = DEVICES.filter(d => d.modes && !HIDE[d.id] && myRep(d));
+      const d = qzPick(devs), m = qzPick(d.modes.filter(x => x.tag && parse(x.tag)));
+      if (!m) continue;
+      const id = 'n:' + d.id + '|' + m.id; if (Q.recent.includes(id)) continue;
+      const pool = [...new Set(DEVICES.flatMap(x => (x.modes || []).flatMap(y => [y.tag, ...Object.values(y.tags || {})])).filter(t => t && parse(t)))];
+      const own = [m.tag, ...Object.values(m.tags || {})].map(core);
+      const near = qzShuffle(pool.filter(t => !own.includes(core(t)))).sort((a, b) => qzDist(a, m.tag) - qzDist(b, m.tag));
+      const pick3 = []; near.forEach(t => { if (pick3.length < 3 && !pick3.some(x => core(x) === core(t))) pick3.push(t); });
+      const opts = qzShuffle([m.tag, ...pick3]);
+      q = {type, id, dev: d.id, mode: m.id, opts, ok: m.tag};
+    } else if (type === 'curve') {
+      const c = qzPick(QZ_CURVES), id = 'c:' + c.t; if (Q.recent.slice(-2).includes(id)) continue;
+      const others = qzShuffle(QZ_CURVES.filter(x => x.t !== c.t)).slice(0, 3).map(x => x.t);
+      q = {type, id, t: c.t, active: true, stiff: Math.random() < 0.3, opts: qzShuffle([c.t, ...others]), ok: c.t};
+    } else {
+      const a = qzPick(ASYNC), id = 'a:' + a.id; if (Q.recent.slice(-2).includes(id)) continue;
+      const others = qzShuffle(ASYNC.filter(x => x.id !== a.id)).slice(0, 3).map(x => x.id);
+      q = {type, id, as: a.id, opts: qzShuffle([a.id, ...others]), ok: a.id};
+    }
+  }
+  Q.q = q; Q.ans = null; Q.hint = false;
+  Q.recent = [...Q.recent, q.id].slice(-30);
+}
+function viewQuiz() {
+  const Q = st.quiz; if (!Q.q) qzNew();
+  const q = Q.q, S = Q.stats, done = Q.ans != null, good = done && Q.ans === q.ok;
+  let ask = '', body = '', expl = '', label = x => esc(x);
+  if (q.type === 'name') {
+    const d = devById(q.dev), m = d.modes.find(x => x.id === q.mode);
+    ask = 'К какому классу таксономии 2025 относится режим?';
+    body = `<div class="qzname"><div class="qzdev">${esc(MERGED[d.id] || d.name)}</div><div class="qzmode">${esc(m.en)}</div>${m.ru && m.ru !== m.en ? `<div class="qzru">${esc(m.ru)}</div>` : ''}</div>
+      ${done ? '' : Q.hint ? `<div class="qzhint"><b>Настройки режима:</b> ${m.set.filter(isMain).map(s => esc(sname(s))).join(', ')}</div>` : '<button class="chip" data-qzhint="1">Подсказка: настройки режима</button>'}`;
+    expl = `<p>${esc(m.how)}</p>${partsHtml(q.ok)}<button class="chip" data-go="${esc(d.id)}|${esc(m.id)}">Открыть режим</button>`;
+  } else if (q.type === 'curve') {
+    ask = 'Какой класс режима на кривых? Пациент дышит сам.' + (q.stiff ? ' С 7-й секунды лёгкие становятся жёстче.' : '');
+    body = `<div class="scope"><svg data-sim='${esc(JSON.stringify({tag: q.t, m: {}, active: q.active, stiff: q.stiff, plain: true}))}' role="img" aria-label="Кривые для угадывания"></svg></div>`;
+    const c = QZ_CURVES.find(x => x.t === q.t);
+    expl = `<p>${esc(c.hint)}</p>${partsHtml(q.ok)}`;
+  } else {
+    const a = ASYNC.find(x => x.id === q.as);
+    ask = 'Какая асинхрония на кривых?';
+    const sim = Object.assign({}, a.sim, {effort: false, plain: true}); delete sim.ann;
+    body = `<div class="scope"><svg data-sim='${esc(JSON.stringify(sim))}' role="img" aria-label="Кривые для угадывания"></svg></div>`;
+    label = id => esc(ASYNC.find(x => x.id === id).name);
+    expl = `<h4>Как узнать</h4><ul class="tips">${a.see.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="chip" data-qzatlas="${esc(a.id)}">Открыть в атласе</button>`;
+  }
+  const opts = q.opts.map(o => `<button class="qzo${done ? (o === q.ok ? ' ok' : o === Q.ans ? ' bad' : '') : ''}" data-qza="${esc(o)}" ${done ? 'disabled' : ''}>${label(o)}</button>`).join('');
+  const T = {mix: 'Всё вперемешку', name: 'Название → класс', curve: 'Кривая → класс', async: 'Кривая → асинхрония'};
+  app.innerHTML = `${toolSeg()}${myNote()}
+  <div class="chips">${Object.entries(T).map(([k, v]) => `<button class="chip" data-qzt="${k}" aria-pressed="${Q.type === k}">${v}</button>`).join('')}</div>
+  <p class="qzstat">Верно ${S.ok} из ${S.n}${S.n ? ` (${Math.round(S.ok / S.n * 100)} %)` : ''} · серия ${S.streak} · рекорд ${S.best} <button class="lnk" data-qzreset="1">сбросить</button></p>
+  <section class="qz"><h3>${esc(ask)}</h3>${body}<div class="qzopts">${opts}</div>
+  ${done ? `<div class="qzres ${good ? 'ok' : 'bad'}"><b>${good ? 'Верно!' : 'Неверно.'}</b> ${good ? '' : `Правильный ответ: <b>${label(q.ok)}</b>.`}${expl}</div><button class="chip qznext" data-qznext="1">Дальше →</button>` : ''}</section>`;
+}
 function viewTr() {
   const T = st.tool, rd = readyDevs().length ? readyDevs() : DEVICES.filter(d => d.modes);
   if (!rd.some(d => d.id === T.src)) { T.src = rd[0].id; T.srcMode = null; T.v = {}; }
@@ -671,9 +1084,9 @@ function calcOut() {
 }
 function toolSeg() {
   const t = st.tool.tab;
-  return `<div class="seg"><button class="chip" data-tt="tr" aria-pressed="${t === 'tr'}">Переводчик между аппаратами</button><button class="chip" data-tt="as" aria-pressed="${t === 'as'}">Атлас асинхроний</button><button class="chip" data-tt="calc" aria-pressed="${t === 'calc'}">Калькуляторы</button></div>`;
+  return `<div class="seg"><button class="chip" data-tt="tr" aria-pressed="${t === 'tr'}">Переводчик между аппаратами</button><button class="chip" data-tt="cmp" aria-pressed="${t === 'cmp'}">Сравнение режимов</button><button class="chip" data-tt="as" aria-pressed="${t === 'as'}">Атлас асинхроний</button><button class="chip" data-tt="quiz" aria-pressed="${t === 'quiz'}">Тренажёр</button><button class="chip" data-tt="live" aria-pressed="${t === 'live'}">Живой симулятор</button><button class="chip" data-tt="calc" aria-pressed="${t === 'calc'}">Калькуляторы</button></div>`;
 }
-function viewTools() { ({tr: viewTr, as: viewAs, calc: viewCalc})[st.tool.tab](); }
+function viewTools() { (({tr: viewTr, cmp: viewCmp, as: viewAs, quiz: viewQuiz, live: viewLive, calc: viewCalc})[st.tool.tab] || viewTr)(); }
 
 // Поиск: латиница и кириллица считаются одинаковыми для похожих букв (Р/P, С/C…), Δ и знаки препинания игнорируются.
 const LAT = {а: 'a', е: 'e', ё: 'e', о: 'o', р: 'p', с: 'c', х: 'x', у: 'y', к: 'k', м: 'm', т: 't', н: 'h', в: 'b'};
@@ -693,6 +1106,7 @@ function buildIndex() {
       });
     });
   });
+  DEVICES.filter(d => d.modes && !HIDE[d.id] && myRep(d) && alOf(d)).forEach(d => alOf(d).items.forEach((x, i) => out.push({type: 'alarm', d, x, i, keys: [norm(x.n), ...x.n.split(/\s*\/\s*/).map(norm)], text: words(x.n + ' ' + x.m)})));
   Object.entries(CONCEPTS).forEach(([id, c]) => out.push({type: 'concept', id, c, keys: [], text: words(c.name + ' ' + (c.note || ''))}));
   Object.entries(TAXO.scheme).forEach(([k, v]) => out.push({type: 'term', title: k + ' — ' + v[0], body: v[1], keys: [norm(v[0])], text: words(v[0] + ' ' + v[1])}));
   [['CMV', TAXO.seq.CMV], ['IMV', TAXO.seq.IMV], ['CSV', TAXO.seq.CSV], ['VC', TAXO.control.VC], ['PC', TAXO.control.PC]].forEach(([k, v]) => out.push({type: 'term', title: k, body: v, keys: [norm(k)], text: words(v)}));
@@ -722,21 +1136,23 @@ function viewSearch() {
   const toolHtml = tools.map(({e}) => `<button class="hit" data-tool="${esc(e.tool)}" data-anchor-to="${esc(e.anchor || '')}"><b>${hl(e.title, q)}</b> <span class="dv">· ${esc(e.sub)}</span>${e.body ? `<span class="ds">${esc(e.body)}</span>` : ''}</button>`).join('');
   const sets = hits.filter(h => h.e.type === 'set').slice(0, 40), modes = hits.filter(h => h.e.type === 'mode').slice(0, 20), terms = hits.filter(h => h.e.type === 'term' || h.e.type === 'concept').slice(0, 10);
   const curName = devCol(devById(cur) || DEVICES[0]);
+  const alarms = hits.filter(h => h.e.type === 'alarm').slice(0, 25);
+  const alHtml = alarms.map(({e}) => `<button class="hit" data-alarm="${esc(e.d.id)}|${e.i}"><b>${[].concat(e.x.p ?? []).map(x => `<span class="ap p${x}">${ALARM_PRI[x][0]}</span>`).join('')}${hl(e.x.n, q)}</b> <span class="dv">· ${esc(devCol(e.d))} · тревога</span><span class="ds">${esc(e.x.m)}</span></button>`).join('');
   const setHtml = sets.map(({e}) => `<button class="hit" data-hit="set" data-go="${esc(e.d.id)}|${esc(e.modes[0].id)}" data-key="${esc(e.s.en + '|' + e.s.ru)}"><b>${hl(e.s.en, q)}${e.s.ru !== e.s.en ? ' / ' + hl(e.s.ru, q) : ''}</b> <span class="dv">· ${esc(devCol(e.d))}</span><span class="ds">${esc(e.s.what)}${e.s.note ? ' <b>' + esc(e.s.note) + '</b>' : ''}</span><span class="md">Режимы: ${esc(e.modes.map(m => m.en).join(', '))}</span></button>`).join('');
   const modeHtml = modes.map(({e}) => `<button class="hit" data-go="${esc(e.d.id)}|${esc(e.m.id)}"><b>${hl(e.m.en, q)}</b> <span class="dv">· ${esc(devLabel(e.d, e.m))} · ${esc(e.m.tag || 'не классифицируется')}</span><span class="ds">${esc(e.m.how.slice(0, 160))}${e.m.how.length > 160 ? '…' : ''}</span></button>`).join('');
   const termHtml = terms.map(({e}) => e.type === 'concept'
     ? `<button class="hit" data-view="dict"><b>${esc(e.c.name)}</b> <span class="dv">· словарь настроек</span>${e.c.note ? `<span class="ds">${esc(e.c.note)}</span>` : ''}</button>`
     : `<button class="hit" data-view="help"><b>${esc(e.title)}</b> <span class="dv">· справка</span><span class="ds">${esc(e.body)}</span></button>`).join('');
-  app.innerHTML = `<div class="sr"><p class="lead">${hits.length ? 'Сначала — результаты для ' + esc(curName) + '. Нажмите, чтобы открыть режим с этой настройкой.' : 'Ничего не нашлось. Попробуйте обозначение с экрана (PEEP, Pinsp, ΔPsupp, ЧД) или слово из описания (триггер, пауза, апноэ).'}</p>
-  ${[[sets, setHtml, 'Настройки'], [modes, modeHtml, 'Режимы'], [tools, toolHtml, 'Инструменты'], [terms, termHtml, 'Термины']].filter(x => x[1]).sort((a, b) => (b[0][0]?.sc || 0) - (a[0][0]?.sc || 0)).map(x => `<h3>${x[2]}</h3>${x[1]}`).join('')}</div>`;
+  app.innerHTML = `<div class="sr"><p class="lead">${hits.length ? 'Сначала — результаты для ' + esc(curName) + '. Нажмите на результат, чтобы открыть.' : 'Ничего не нашлось. Попробуйте обозначение с экрана (PEEP, Pinsp, ΔPsupp, ЧД) или слово из описания (триггер, пауза, апноэ).'}</p>
+  ${[[sets, setHtml, 'Настройки'], [modes, modeHtml, 'Режимы'], [alarms, alHtml, 'Тревоги'], [tools, toolHtml, 'Инструменты'], [terms, termHtml, 'Термины']].filter(x => x[1]).sort((a, b) => (b[0][0]?.sc || 0) - (a[0][0]?.sc || 0)).map(x => `<h3>${x[2]}</h3>${x[1]}`).join('')}</div>`;
 }
 
 function render() {
   document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === st.view));
   { const tb = document.querySelector(`#tabs [data-v="${st.view}"]`), bar = document.getElementById('tabs'); if (tb) { const l = tb.offsetLeft - bar.offsetLeft, r = l + tb.offsetWidth; if (l < bar.scrollLeft) bar.scrollLeft = l - 8; else if (r > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = r - bar.clientWidth + 8; } }
-  if (st.q && st.q.trim()) viewSearch(); else ({dev: viewDev, cls: viewCls, dict: viewDict, tools: viewTools, help: viewHelp})[st.view]();
+  if (st.q && st.q.trim()) viewSearch(); else ({dev: viewDev, al: viewAl, cls: viewCls, dict: viewDict, tools: viewTools, help: viewHelp})[st.view]();
   drawAll();
-  if (st.hl) { const row = [...document.querySelectorAll('tr[data-k]')].find(r => r.dataset.k === st.hl); if (row) { row.classList.add('hl'); row.scrollIntoView({block: 'center'}); } st.hl = null; }
+  if (st.hl) { const row = [...document.querySelectorAll('[data-k]')].find(r => r.dataset.k === st.hl); if (row) { row.classList.add('hl'); row.scrollIntoView({block: 'center'}); } st.hl = null; }
   save('st', {view: st.view, dev: st.dev, mode: st.mode, clsMode: st.clsMode});
   save('tool', st.tool);
   if (st.anchor) { document.getElementById(st.anchor)?.scrollIntoView({block: 'start'}); st.anchor = null; }
@@ -745,11 +1161,30 @@ function render() {
 document.getElementById('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.view = b.dataset.v; st.q = ''; document.getElementById('q').value = ''; render(); window.scrollTo(0, 0); });
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.agf != null) { const sec = b.closest('.alarms'); sec.dataset.ag = b.dataset.agf; sec.querySelectorAll('[data-agf]').forEach(x => x.setAttribute('aria-pressed', x === b)); alFilter(sec); return; }
+  if (b.dataset.rep) {
+    const box = b.closest('.rep'), txt = box.querySelector('.rept').value.trim(), ctx = b.dataset.ctx, body = (txt || '(опишите ошибку)') + '\n\n— ' + ctx;
+    if (b.dataset.rep === 'gh') { const a = document.createElement('a'); a.href = `${REPO}/issues/new?title=${encodeURIComponent('Ошибка: ' + ctx)}&body=${encodeURIComponent(body)}`; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+    else if (b.dataset.rep === 'share') { navigator.share({title: 'Режимы ИВЛ — ошибка', text: body}).catch(() => {}); }
+    else { const done = () => { b.textContent = 'Скопировано'; setTimeout(() => { b.textContent = 'Скопировать текст'; }, 1500); }; (navigator.clipboard ? navigator.clipboard.writeText(body).then(done) : Promise.reject()).catch(() => { box.querySelector('.rept').value = body; box.querySelector('.rept').select(); }); }
+    return;
+  }
+  if (b.dataset.alarm) { const [d, i] = b.dataset.alarm.split('|'); st.dev = d; st.mode = null; st.pk = null; st.view = 'al'; st.q = ''; document.getElementById('q').value = ''; render(); const el = document.querySelector(`.al[data-ai="${i}"]`); if (el) { el.open = true; el.classList.add('hlx'); el.scrollIntoView({block: 'center'}); } return; }
   if (b.dataset.cls) { st.clsMode = b.dataset.cls; render(); return; }
   if (b.dataset.myedit) { st.myEdit = b.dataset.myedit === '1'; render(); return; }
   if (b.dataset.myon) { st.myOn = b.dataset.myon === '1'; save('myOn', st.myOn); IDX = null; render(); return; }
   if (b.dataset.myclear) { st.my = []; save('my', st.my); IDX = null; render(); return; }
   if (b.dataset.tt) { st.tool.tab = b.dataset.tt; render(); return; }
+  if (b.dataset.lvm) { st.live.mode = b.dataset.lvm; render(); return; }
+  if (b.dataset.lvpre) { Object.assign(st.live, LV_PRESETS[b.dataset.lvpre][1]); render(); return; }
+  if (b.dataset.qza != null) { const Q = st.quiz; if (Q.ans != null) return; Q.ans = b.dataset.qza; const ok = Q.ans === Q.q.ok; Q.stats.n++; if (ok) { Q.stats.ok++; Q.stats.streak++; Q.stats.best = Math.max(Q.stats.best, Q.stats.streak); } else Q.stats.streak = 0; save('quiz', {type: Q.type, stats: Q.stats, recent: Q.recent}); render(); const r = document.querySelector('.qzres'); if (r) r.scrollIntoView({behavior: 'smooth', block: 'nearest'}); return; }
+  if (b.dataset.qznext) { qzNew(); render(); window.scrollTo(0, 0); return; }
+  if (b.dataset.qzhint) { st.quiz.hint = true; render(); return; }
+  if (b.dataset.qzt) { st.quiz.type = b.dataset.qzt; qzNew(); save('quiz', {type: st.quiz.type, stats: st.quiz.stats, recent: st.quiz.recent}); render(); return; }
+  if (b.dataset.qzreset) { st.quiz.stats = {n: 0, ok: 0, streak: 0, best: 0}; save('quiz', {type: st.quiz.type, stats: st.quiz.stats, recent: st.quiz.recent}); render(); return; }
+  if (b.dataset.qzatlas) { st.tool.tab = 'as'; render(); setTimeout(() => { const el = document.getElementById('as-' + b.dataset.qzatlas); if (el) el.scrollIntoView(); }, 50); return; }
+  if (b.dataset.cswap) { const t = st.cmp.a; st.cmp.a = st.cmp.b; st.cmp.b = t; render(); return; }
+  if (b.dataset.cmpfrom) { st.cmp.a = {dev: st.dev, mode: st.mode, on: Object.assign({}, st.on)}; if (st.cmp.b.dev === st.dev && st.cmp.b.mode === st.mode) st.cmp.b.mode = null; st.q = ''; document.getElementById('q').value = ''; st.view = 'tools'; st.tool.tab = 'cmp'; window.scrollTo(0, 0); render(); return; }
   if (b.dataset.tmode) { st.tool.dstMode = b.dataset.tmode; trOut(); return; }
   if (b.dataset.anchor) { document.getElementById(b.dataset.anchor)?.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
   if (b.dataset.tool) { st.q = ''; document.getElementById('q').value = ''; st.view = 'tools'; st.tool.tab = b.dataset.tool; st.anchor = b.dataset.anchorTo || null; window.scrollTo(0, 0); render(); return; }
@@ -758,7 +1193,8 @@ app.addEventListener('click', e => {
     const kind = b.dataset.kind || st.pk.kind;
     let brand = b.dataset.brand || (vis.find(x => x.kind === kind && brandOf(x) === st.pk.brand) ? st.pk.brand : brandOf(vis.find(x => x.kind === kind)));
     const cur = devById(st.dev);
-    const nd = cur && cur.kind === kind && brandOf(cur) === brand ? cur : vis.find(x => x.kind === kind && brandOf(x) === brand);
+    const fit = x => x.kind === kind && brandOf(x) === brand;
+    const nd = cur && fit(cur) ? cur : (st.view === 'al' && vis.find(x => fit(x) && alOf(x))) || vis.find(fit);
     if (nd && nd.id !== st.dev) { st.dev = nd.id; st.mode = null; st.on = {}; st.sim = null; }
     st.pk = {kind, brand, dev: st.dev}; render(); return;
   }
@@ -774,16 +1210,32 @@ app.addEventListener('click', e => {
     render();
   }
 });
+function alFilter(sec) {
+  const q = sec.querySelector('.alq').value.trim().toLowerCase(), ag = sec.dataset.ag; let any = false;
+  sec.querySelectorAll('.al').forEach(x => { const ok = (!q || x.dataset.t.includes(q)) && (ag === '' || x.dataset.ag === ag); x.hidden = !ok; if (ok) any = true; x.open = !!(q && ok); });
+  sec.querySelectorAll('.agrp').forEach(g => { g.hidden = ![...sec.querySelectorAll(`.al[data-ag="${g.dataset.ag}"]`)].some(x => !x.hidden); });
+  sec.querySelector('.alnone').hidden = any;
+}
 const qEl = document.getElementById('q');
 qEl.addEventListener('input', () => { st.q = qEl.value; render(); });
 qEl.addEventListener('keydown', e => { if (e.key === 'Escape') { qEl.value = ''; st.q = ''; render(); } });
 app.addEventListener('input', e => {
   const t = e.target;
+  if (t.classList.contains('alq')) { alFilter(t.closest('.alarms')); return; }
   if (t.dataset.tv) { st.tool.v[t.dataset.tv] = t.value; save('tool', st.tool); trOut(); }
   else if (t.dataset.cv) { st.tool.c[t.dataset.cv] = t.value; save('tool', st.tool); calcOut(); }
 });
+app.addEventListener('input', e => {
+  const k = e.target.dataset && e.target.dataset.lv; if (!k) return;
+  st.live[k] = Number(e.target.value);
+  const lab = document.querySelector(`[data-lvv="${k}"]`); if (lab) lab.innerHTML = `${String(st.live[k]).replace('.', ',')} <small>${esc(LV_P[k].u)}</small>`;
+  lvOut();
+});
 app.addEventListener('change', e => {
   if (e.target.dataset.my) { const id = e.target.dataset.my; st.my = e.target.checked ? [...new Set([...st.my, id])] : st.my.filter(x => x !== id); st.myOn = true; save('my', st.my); save('myOn', true); IDX = null; render(); return; }
+  if (e.target.dataset.cs) { const [k, f] = e.target.dataset.cs.split('|'); st.cmp[k][f] = e.target.value; if (f === 'dev') st.cmp[k].mode = null; st.cmp[k].on = {}; render(); return; }
+  if (e.target.dataset.copt) { const [k, o] = e.target.dataset.copt.split('|'); const on = st.cmp[k].on; on[o] = e.target.checked; const def = OPTIONS[o]; if (on[o] && def.requires) on[def.requires] = true; if (on[o] && def.implies) on[def.implies] = true; if (on[o] && def.excl) def.excl.forEach(x => { on[x] = false; }); if (!on[o]) Object.entries(OPTIONS).forEach(([x, v]) => { if (v.requires === o || v.implies === o) on[x] = false; }); render(); return; }
+  if (e.target.dataset.cmpsim) { st.cmp[e.target.dataset.cmpsim] = e.target.checked; render(); return; }
   if (e.target.dataset.ts) { const k = e.target.dataset.ts; st.tool[k] = e.target.value; if (k === 'src') { st.tool.srcMode = null; st.tool.v = {}; } if (k !== 'srcMode' || true) st.tool.dstMode = null; render(); return; }
   if (e.target.dataset.cv) { st.tool.c[e.target.dataset.cv] = e.target.value; save('tool', st.tool); calcOut(); return; }
   if (e.target.dataset.sim) { st.sim[e.target.dataset.sim] = e.target.checked; render(); return; }
@@ -799,13 +1251,19 @@ app.addEventListener('change', e => {
 render();
 }
 </script>
-<div id="upd" hidden style="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)">Загружена новая версия<button style="font:inherit;font-weight:700;border:0;border-radius:7px;padding:8px 12px;min-height:40px;background:var(--red);color:#fff" onclick="location.reload()">Обновить</button></div>
+<div id="upd" hidden style="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)">Есть новая версия<button style="font:inherit;font-weight:700;border:0;border-radius:7px;padding:8px 12px;min-height:40px;background:var(--red);color:#fff" onclick="location.reload()">Обновить</button><button aria-label="Закрыть" style="font:inherit;font-size:20px;line-height:1;border:0;background:none;color:inherit;min-width:40px;min-height:40px" onclick="document.getElementById('upd').hidden=true">×</button></div>
 <script>
-// офлайн: service worker кэширует приложение после первого открытия
+// офлайн: service worker кэширует приложение после первого открытия.
+// Плашка «Обновить» — только если новый service worker другой версии, чем загруженная страница.
 if ('serviceWorker' in navigator) {
-  const had = !!navigator.serviceWorker.controller;
+  const PAGE_VER = 'ivl-e142ac2ac5';
   navigator.serviceWorker.register('sw.js').then(r => { r.update(); }).catch(() => {});
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had) document.getElementById('upd').hidden = false; });
+  navigator.serviceWorker.addEventListener('message', e => {
+    if (e.data && e.data.ver && e.data.ver !== PAGE_VER) document.getElementById('upd').hidden = false;
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    const c = navigator.serviceWorker.controller; if (c) c.postMessage('ver');
+  });
 }
 </script>
 </body>
