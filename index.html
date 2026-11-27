@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 .sr mark{background:color-mix(in srgb,var(--amber) 35%,transparent);color:inherit;border-radius:2px}
 tr.hl td,.srow.hl{background:color-mix(in srgb,var(--amber) 22%,transparent)}
 .top h1{margin:0;font-size:22px;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
-.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;scrollbar-width:none;margin-top:8px;padding-bottom:3px;margin-bottom:-3px}.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none;border:0;background:none;padding:10px clamp(6px,1.6vw,12px) 9px;font-size:clamp(14.5px,3.9vw,16px);min-height:44px;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-3px;white-space:nowrap;cursor:pointer}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
 main{padding:16px max(4vw,16px) 48px;max-width:1240px;margin:0 auto}
@@ -386,7 +386,8 @@ function viewDev() {
 }
 const alOf = x => ALARMS[x.id] || ALARMS[HIDE[x.id]];
 const CHANGES = [
-  ['1.21', 'фото в «Нашли ошибку?»; у каждого пункта сверки — какое фото нужно и кнопка «Ответить с фото»; исправлена плашка «Обновить» в офлайн-версии'],
+  ['1.22', 'крестик на плашке «Обновить» закрывает её; строка вкладок прокручивается только вбок'],
+  ['1.21', 'фото в «Нашли ошибку?»; у каждого пункта сверки — какое фото нужно и кнопка «Ответить с фото»'],
   ['1.20', 'поиск тревог из общей строки; «Нашли ошибку?» и «Сверить на аппарате» внизу режимов и тревог; этот список изменений'],
   ['1.19', 'живой симулятор с ползунками, монитором и петлями'],
   ['1.18', 'тренажёр для ординаторов'],
@@ -398,7 +399,7 @@ const CHANGES = [
   ['1.4–1.7', 'транспортные и неонатальные аппараты, ВЧО в симуляторе'],
   ['1.0', 'выбор «тип → марка → модель», класс аппарата и сложность режима'],
 ];
-const APP_VER = 'v1.21', REPO = 'https://github.com/SmirnovIV1/IVL';
+const APP_VER = 'v1.22', REPO = 'https://github.com/SmirnovIV1/IVL';
 function checksFor(d, kinds, m) { const ids = [d.id, HIDE[d.id]].filter(Boolean); return CHECKS.filter(c => ids.includes(c.dev) && kinds.includes(c.k) && (!c.m || (m && c.m.test(m.en)))); }
 function photoHint(c, m) {
   if (c.photo) return c.photo;
@@ -570,7 +571,7 @@ function viewHelp() {
   <h3>Офлайн-версия для iPhone</h3>
   <p>Ссылка на claude.ai без сети не открывается. Для работы в операционной без сети есть офлайн-версия: тот же справочник, выложенный на обычный сайт (например, бесплатный GitHub Pages) и установленный на экран «Домой».</p>
   <ul class="tips"><li>Откройте адрес офлайн-версии в Safari при наличии сети.</li><li>Поделиться → «На экран „Домой“» → Добавить.</li><li>Запустите с иконки один раз при наличии сети — приложение сохранится в памяти телефона и дальше работает без сети.</li><li>Когда выходит новая версия, при запуске с сетью внизу появится кнопка «Обновить».</li></ul>
-  <p class="empty"><span id="pwa-ver">офлайн-версия 68ee3f254c</span></p>
+  <p class="empty"><span id="pwa-ver">офлайн-версия 41c92ee0f6</span></p>
   <details class="hx"><summary><h3>Что сверить у постели (${CHECKS.length})</h3></summary><p>Места, где класс режима, русская подпись или тревога выведены по описанию в руководстве, а не прямо из него. Те же пункты — свёрнуто внизу карточки режима и раздела тревог. Проверили на аппарате — напишите через «Нашли ошибку?».</p>${[...new Set(CHECKS.map(c => c.dev))].map(id => { const d = devById(id); if (!d) return ''; return `<div class="dr"><b>${esc(MERGED[id] || d.name)}</b><span>${CHECKS.filter(c => c.dev === id).map(c => `<i>${esc(CHECK_K[c.k])}:</i> ${esc(c.t)}${c.test ? ` <i>Проверка:</i> ${esc(c.test)}` : ''} <i>Фото:</i> ${esc(photoHint(c, c.m ? {en: c.m.source.split('|')[0].replace(/[\\^$()]/g, '')} : null))}.`).join('<br>')}</span></div>`; }).join('')}</details>
   <details class="hx"><summary><h3>Что нового</h3></summary><ul class="tips">${CHANGES.map(([v, t]) => `<li><b>${esc(v)}</b> — ${esc(t)}</li>`).join('')}</ul></details>
   <h3>Источники</h3><ul class="tips">
@@ -1278,12 +1279,12 @@ app.addEventListener('change', e => {
 render();
 }
 </script>
-<div id="upd" hidden style="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)">Есть новая версия<button style="font:inherit;font-weight:700;border:0;border-radius:7px;padding:8px 12px;min-height:40px;background:var(--red);color:#fff" onclick="try{sessionStorage.setItem('ivl-upd',window.__ivlNew||'')}catch(x){};location.reload()">Обновить</button><button aria-label="Закрыть" style="font:inherit;font-size:20px;line-height:1;border:0;background:none;color:inherit;min-width:40px;min-height:40px" onclick="document.getElementById('upd').hidden=true">×</button></div>
+<style>#upd[hidden]{display:none!important}</style><div id="upd" hidden style="position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.25)">Есть новая версия<button style="font:inherit;font-weight:700;border:0;border-radius:7px;padding:8px 12px;min-height:40px;background:var(--red);color:#fff" onclick="try{sessionStorage.setItem('ivl-upd',window.__ivlNew||'')}catch(x){};location.reload()">Обновить</button><button aria-label="Закрыть" style="font:inherit;font-size:20px;line-height:1;border:0;background:none;color:inherit;min-width:40px;min-height:40px" onclick="document.getElementById('upd').hidden=true">×</button></div>
 <script>
 // офлайн: service worker кэширует приложение после первого открытия.
 // Плашка «Обновить» — только если новый service worker другой версии, чем загруженная страница.
 if ('serviceWorker' in navigator) {
-  const PAGE_VER = 'ivl-68ee3f254c';
+  const PAGE_VER = 'ivl-41c92ee0f6';
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => { r.update(); }).catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => {
     const v = e.data && e.data.ver; if (!v || v === PAGE_VER) return;
