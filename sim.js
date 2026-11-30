@@ -25,7 +25,7 @@ const SIM = (() => {
     let amp = 16, C = 0.0015, V = 0, Vmax = 0, Vmin = 0, cyc = -1, vtNow = 0;
     const VT0 = 0.004; // цель VThf для VG, л
     const pmus = t => { if (!s.active) return 0; let v = 0; for (const t0 of [0.5, 1.9, 3.3]) { const x = t - t0; if (x >= 0 && x < 0.5) v += 1.2 * Math.sin(Math.PI * x / 0.5); } return v; };
-    const out = {t: [], p: [], f: [], v: [], pm: [], ph: [], breaths: [], efforts: [], peep: MAP, pmax: null, hfo: true, amp: []};
+    const out = {t: [], p: [], f: [], v: [], pm: [], ph: [], breaths: [], cycles: [], efforts: [], peep: MAP, pmax: null, hfo: true, amp: []};
     for (let k = 0, t = 0; t <= T + 1e-9; k++, t = k * dt) {
       if (s.stiffAt && t >= 2) { if (C !== 0.00025) out.ampBefore = amp; C = 0.00025; }
       const x = (t * fhf) % 1, c = Math.floor(t * fhf);
@@ -80,7 +80,7 @@ const SIM = (() => {
     const RT = s.trigR ?? 18, TD = s.trigDelay ?? 0.1;
     let pend = null, lastPaw = PEEP;
     let V = 0, br = null, tExp = 0, tNextMand = s.t0Mand ?? 0.3, tLastBreath = -10, Pa = 10, PSa = 8, firstA = true;
-    const out = {t: [], p: [], f: [], v: [], pm: [], ph: [], breaths: [], efforts, peep: PEEP, pmax: s.dual ? Pmax : null, bi: s.bi};
+    const out = {t: [], p: [], f: [], v: [], pm: [], ph: [], breaths: [], cycles: [], efforts, peep: PEEP, pmax: s.dual ? Pmax : null, bi: s.bi};
 
     const start = (t, kind, cls, trig) => {
       const b0 = base(t);
@@ -99,7 +99,7 @@ const SIM = (() => {
 
     for (let t = 0; t <= T + 1e-9; t += dt) {
       const C = Ccur, pm = pmus(t);
-      if (s.bi) { const bb = base(t); if (prevB !== null && bb !== prevB) { tSw = t; spE = null; } prevB = bb; }
+      if (s.bi) { const bb = base(t); if (prevB !== null && bb !== prevB) { tSw = t; spE = null; if (bb < prevB) out.cycles.push({t, by: 'm', cls: 'm', lvl: true}); } prevB = bb; }
       let paw, f;
       if (br) {
         const x = t - br.t0;
@@ -107,24 +107,28 @@ const SIM = (() => {
           f = (x < Ti * 0.85 && V - br.V0 < VtT) ? br.flow : 0;
           paw = PEEP + V / C + R * f - pm;
           if (s.dual && paw > Pmax) { br.lim = true; paw = Pmax; f = Math.max(0, (Pmax + pm - (PEEP + V / C)) / R); }
-          if (x >= Ti) br.done = true;
+          if (x >= Ti) { br.done = true; br.by = 'm'; }
         } else {
           const tgt = br.target;
           paw = br.p0 + (tgt - br.p0) * Math.min(1, x / rise);
           if (push && pm < 0 && x > rise) paw = tgt - pm * 0.8; // клапан не успевает: выдох пациента «против» аппарата даёт выброс давления
           f = (paw + pm - (PEEP + V / C)) / R;
           if (s.rv && br.cls === 's' && tgt === br.b0 && t - tSw > 0.4) { [paw, f] = level(br.b0, pm, V, C); br.unsup = true; }
-          if (s.bi && br.cls === 's' && base(t) !== br.b0) br.done = true;
+          if (s.bi && br.cls === 's' && base(t) !== br.b0) { br.done = true; br.by = 'm'; }
           br.peak = Math.max(br.peak, f);
           const ps = br.kind === 'PS' || br.kind === 'PSa' || br.kind === 'CPAP';
-          if (ps) { if ((x > 0.25 && f < ets * br.peak) || x > psMax || (br.kind === 'CPAP' && x > 0.2 && f <= 0) || (s.pCycle && paw > tgt + s.pCycle)) br.done = true; }
-          else if (x >= Ti) br.done = true;
+          if (ps) {
+            if ((x > 0.25 && f < ets * br.peak) || (br.kind === 'CPAP' && x > 0.2 && f <= 0) || (s.pCycle && paw > tgt + s.pCycle)) { br.done = true; br.by = 'p'; } // поток упал до ETS / пациент выдыхает против аппарата
+            else if (x > psMax) { br.done = true; br.by = 'm'; } // страховочное максимальное время вдоха
+          }
+          else if (x >= Ti) { br.done = true; br.by = 'm'; }
         }
         out.ph.push(br.cls);
         if (br.done) {
           const vt = V - br.V0;
           if (br.kind === 'PCa') Pa = Math.max(5, Math.min(35, Pa + Math.max(-3, Math.min(3, (VtT - vt) / C * 0.8))));
           if (br.kind === 'PSa') PSa = Math.max(3, Math.min(30, PSa + Math.max(-3, Math.min(3, (VtT - vt) / C * 0.8))));
+          out.cycles.push({t, by: br.by || 'm', cls: br.cls});
           spE = br.unsup ? {t, L: br.b0} : null;
           br = null; tExp = t;
         }
@@ -184,7 +188,7 @@ const SIM = (() => {
       const [a0, b0] = opt.win, idx = res0.t.map((t, k) => t >= a0 - 1e-9 && t <= b0 + 1e-9 ? k : -1).filter(k => k >= 0);
       const sl = arr => idx.map(k => arr[k]);
       T0 = res0.t[idx[0]];
-      res = Object.assign({}, res0, {t: sl(res0.t).map(t => t - T0), p: sl(res0.p), f: sl(res0.f), v: sl(res0.v), pm: sl(res0.pm), ph: sl(res0.ph), breaths: res0.breaths.filter(b => b.t >= a0 && b.t <= b0).map(b => Object.assign({}, b, {t: b.t - T0})), efforts: (res0.efforts || []).map(e => Object.assign({}, e, {t: e.t - T0})), win: true});
+      res = Object.assign({}, res0, {t: sl(res0.t).map(t => t - T0), p: sl(res0.p), f: sl(res0.f), v: sl(res0.v), pm: sl(res0.pm), ph: sl(res0.ph), breaths: res0.breaths.filter(b => b.t >= a0 && b.t <= b0).map(b => Object.assign({}, b, {t: b.t - T0})), efforts: (res0.efforts || []).map(e => Object.assign({}, e, {t: e.t - T0})), cycles: (res0.cycles || []).filter(c => c.t >= a0 && c.t <= b0).map(c => Object.assign({}, c, {t: c.t - T0})), win: true});
     }
     const W = Math.max(280, svg.clientWidth || 600), small = W < 520, eff = !!opt.effort;
     const H = opt.h || (small ? 330 : 390) + (eff ? (small ? 70 : 80) : 0);
@@ -243,6 +247,8 @@ const SIM = (() => {
       if (i === 0) {
         g += `<text x="${W - Rm - 4}" y="${Y(res.peep) - 4}" text-anchor="end" class="tk hl">${res.hfo ? 'MAP' : 'PEEP'}</text>`;
         if (res.pmax) g += `<line x1="${L}" x2="${W - Rm}" y1="${Y(res.pmax)}" y2="${Y(res.pmax)}" stroke="var(--red)" stroke-dasharray="6 4"/><text x="${W - Rm - 4}" y="${Y(res.pmax) - 4}" text-anchor="end" class="tk hl" fill="var(--red)">Pmax</text>`;
+        // начало выдоха: ▼ жёлтый — выдох начал пациент (поток упал до порога ETS), ▼ серый — аппарат (по времени / смена уровня)
+        if (!plain && !hf) (res.cycles || []).forEach(c => { const x = X(c.t); g += `<path d="M${(x - 5).toFixed(1)} ${y0 + 1} h10 l-5 8z" fill="${c.by === 'p' ? 'var(--amber)' : 'var(--mut)'}"/>`; });
         if (!plain) res.breaths.filter(b => b.trig).forEach(b => { const x = X(b.t); g += b.auto ? `<path d="M${x} ${y0 + ph - 1} l-5 8 h10z" fill="var(--panel)" stroke="var(--amber)" stroke-width="1.5"/>` : `<path d="M${x} ${y0 + ph - 1} l-5 8 h10z" fill="var(--amber)"/>`; });
       }
       y0 += ph + gap;

@@ -136,7 +136,7 @@ td .n,.sv .n{display:block;color:var(--red);font-size:14px;margin-top:3px}
 .agrp{font-weight:700;margin:18px 0 6px;font-size:15px}.al{border-top:1px solid var(--line);padding:8px 0}.al summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline}.al summary::-webkit-details-marker{display:none}
 .al p{margin:6px 0 4px 46px;color:var(--mut)}.al ol{margin:4px 0 4px 64px;padding:0}.al li{margin:2px 0}
 .ap{display:inline-block;min-width:36px;text-align:center;font-weight:800;font-size:13px;border-radius:5px;padding:1px 4px;flex:none}.ap.p3{background:var(--red);color:#fff}.ap.p2{background:var(--amber);color:#111}.ap.p1{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
-.alnone{color:var(--mut);margin-top:8px}.hit .ap{margin-right:4px}.hx summary{cursor:pointer;list-style:none}.hx summary::-webkit-details-marker{display:none}.hx summary h3{display:inline}.hx summary h3::after{content:' ▸';color:var(--mut);font-weight:400}.hx[open] summary h3::after{content:' ▾'}.hx{margin:18px 0}.foot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:14px}.foot details{flex:1 1 260px}.foot summary{cursor:pointer;color:var(--mut);padding:4px 0}.foot summary:hover{color:var(--ink)}.chk ul{margin:4px 0 6px;padding-left:18px}.chk li{margin:4px 0}.chk .ck{color:var(--mut)}.n0{color:var(--mut);font-size:13px;margin:4px 0}.repph .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.repph .th{position:relative}.repph img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.repph .thx{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:15px;line-height:1;padding:0}.rep label.chip{cursor:pointer}.chk .chs{margin-top:6px;font-size:14px;padding:5px 10px;min-height:0}.rept{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);margin:4px 0 6px;box-sizing:border-box}.al.hlx{background:color-mix(in srgb,var(--amber) 20%,transparent);border-radius:6px}.chip.dim{opacity:.45}.chip.dim[aria-pressed=true]{opacity:.75}.agf{margin:2px 0 6px}.alarms{margin-top:18px}.alink{margin-left:0}
+.alnone{color:var(--mut);margin-top:8px}.hit .ap{margin-right:4px}.hx summary{cursor:pointer;list-style:none}.hx summary::-webkit-details-marker{display:none}.hx summary h3{display:inline}.hx summary h3::after{content:' ▸';color:var(--mut);font-weight:400}.hx[open] summary h3::after{content:' ▾'}.hx{margin:18px 0}.foot{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px;font-size:14px}.foot details{flex:1 1 260px}.foot summary{cursor:pointer;color:var(--mut);padding:4px 0}.foot summary:hover{color:var(--ink)}.chk ul{margin:4px 0 6px;padding-left:18px}.chk li{margin:4px 0}.chk .ck{color:var(--mut)}.n0{color:var(--mut);font-size:13px;margin:4px 0}.repph .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.repph .th{position:relative}.repph img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}.repph .thx{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:15px;line-height:1;padding:0}.rep label.chip{cursor:pointer}.chk .chs{margin-top:6px;font-size:14px;padding:5px 10px;min-height:0}.cycn{font-size:14px;color:var(--mut);margin:4px 0 0}.cycn b{color:var(--ink)}.rept{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink);margin:4px 0 6px;box-sizing:border-box}.al.hlx{background:color-mix(in srgb,var(--amber) 20%,transparent);border-radius:6px}.chip.dim{opacity:.45}.chip.dim[aria-pressed=true]{opacity:.75}.agf{margin:2px 0 6px}.alarms{margin-top:18px}.alink{margin-left:0}
 .mlvl,.dtier{font-size:14px;margin-top:8px;color:var(--mut)}.mlvl b,.dtier b{color:var(--ink)}
 .dtier summary{cursor:pointer;list-style:none}.dtier summary::-webkit-details-marker{display:none}.dtier summary u{color:var(--blue);text-decoration:underline;font-size:13px}
 .dtier ul{margin:6px 0 0 18px;padding:0}.dtier p{margin:6px 0 0;font-size:13px}
@@ -205,6 +205,17 @@ td.val{font-weight:800;font-size:18px;white-space:nowrap;font-stretch:112%}
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const CONF = {article: 'код приведён в статье', manual: 'код по описанию в руководстве', derived: 'код определён по описанию режима'};
+const CYC_LEG = `<span><i style="background:var(--amber);border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%)"></i>выдох начал пациент</span><span><i style="background:var(--mut);border-radius:0;clip-path:polygon(0 0,100% 0,50% 100%)"></i>выдох начал аппарат</span>`;
+// кто заканчивает вдох — по таксономии: принудительный вдох заканчивает аппарат, спонтанный — пациент
+function cycleNote(t, m) {
+  const p = parse(t); if (!p || m.hfo) return '';
+  let x;
+  if (m.bi || m.aprv) x = 'переход на нижний уровень — аппарат, по времени (▼ серый); поддержанные вдохи на уровнях заканчивает пациент: поток падает до порога ETS (▼ жёлтый).';
+  else if (p.seq === 'CMV') x = 'всегда аппарат — по заданному времени вдоха (или объёму), даже если вдох запустил пациент (▼ серый). Поэтому все вдохи здесь принудительные.';
+  else if (p.seq === 'CSV') x = m.noPS ? 'пациент — выдох начинается, когда он сам перестаёт вдыхать (▼ жёлтый).' : 'пациент — поток вдоха падает до порога ETS (▼ жёлтый). Аппарат обрывает вдох только по страховочному максимальному времени.';
+  else x = 'принудительные вдохи — аппарат, по времени (▼ серый); спонтанные — пациент: поток падает до порога ETS (▼ жёлтый).';
+  return `<p class="cycn"><b>Кто заканчивает вдох:</b> ${x}</p>`;
+}
 const CLS_NAME = 'Таксономия режимов ИВЛ 2025 (TAG, Chatburn)';
 const load = k => { try { return JSON.parse(localStorage.getItem('ivl.' + k)); } catch (e) { return null; } };
 const save = (k, v) => { try { localStorage.setItem('ivl.' + k, JSON.stringify(v)); } catch (e) {} };
@@ -371,7 +382,8 @@ function viewDev() {
       ${opts ? `<div class="lbl">Опции, меняющие класс</div><div class="opts">${opts}</div>${optNotes ? `<p class="optnote">${optNotes}</p>` : ''}` : ''}
       ${p ? (() => { const sim = st.sim; const sp = Object.assign(SIM.specFromTag(t, m, sim), {}); const res = SIM.run(sp); return `<div class="simctl"><label class="opt"><input type="checkbox" id="sim-active" data-sim="active" ${sim.active ? 'checked' : ''}>Пациент дышит сам</label><label class="opt"><input type="checkbox" id="sim-stiff" data-sim="stiff" ${sim.stiff ? 'checked' : ''}>${m.hfo ? 'Лёгкие жёстче со 2-й секунды' : 'Лёгкие жёстче с 7-й секунды'}</label>${sim.active && !m.hfo && res.breaths.some(b => b.trig && !b.auto) ? `<label class="opt"><input type="checkbox" id="sim-zoom" data-sim="zoom" ${sim.zoom ? 'checked' : ''}>Лупа: начало вдоха пациента</label>` : ''}</div>
       <div class="scope"><svg data-sim='${esc(JSON.stringify({tag: t, m: {bi: m.bi, aprv: m.aprv, psHigh: m.psHigh, hfo: m.hfo, noPS: m.noPS, noSync: m.noSync}, active: sim.active, stiff: sim.stiff, zoom: !!(sim.zoom && sim.active), passiveNote: 'Пациент не дышит — вдохов нет'}))}' role="img" aria-label="Кривые давления, потока и объёма"></svg></div>
-      <div class="legend"><span><i style="background:var(--red)"></i>принудительные вдохи${m.bi ? ' и смена уровней' : ''}</span><span><i style="background:var(--blue)"></i>спонтанные вдохи</span><span><i style="background:var(--amber);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>вдох запустил пациент (триггер)</span><span>модель: C 50 мл/смH2O, R 10 смH2O/л/с</span></div>
+      <div class="legend"><span><i style="background:var(--red)"></i>принудительные вдохи${m.bi ? ' и смена уровней' : ''}</span><span><i style="background:var(--blue)"></i>спонтанные вдохи</span><span><i style="background:var(--amber);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>вдох запустил пациент (триггер)</span>${CYC_LEG}<span>модель: C 50 мл/смH2O, R 10 смH2O/л/с</span></div>
+      ${cycleNote(t, m)}
       <p class="simnote">${sim.zoom && sim.active ? 'Лупа — 1 секунда вокруг вдоха, который запустил пациент (шкалы увеличены). Жёлтая полоса — фаза триггера: усилие пациента (Pmus) уже началось, давление опускается ниже PEEP на 1–2 смH2O, появляется небольшой поток вдоха (несколько л/мин) и объём начинает расти; через ~0,1 с после срабатывания триггера аппарат начинает вдох. На обычном масштабе эти изменения малы — так и на экране реального аппарата. ' : ''}${esc(simCaption(sp, res, m))}</p>`; })() : ''}
       ${partsHtml(t)}
       <h3>Как работает</h3><p>${esc(m.how)}</p>
@@ -386,6 +398,7 @@ function viewDev() {
 }
 const alOf = x => ALARMS[x.id] || ALARMS[HIDE[x.id]];
 const CHANGES = [
+  ['1.23', 'на кривых отмечено начало выдоха: ▼ жёлтый — выдох начал пациент, ▼ серый — аппарат; под кривыми режима — «Кто заканчивает вдох»'],
   ['1.22', 'крестик на плашке «Обновить» закрывает её; строка вкладок прокручивается только вбок'],
   ['1.21', 'фото в «Нашли ошибку?»; у каждого пункта сверки — какое фото нужно и кнопка «Ответить с фото»'],
   ['1.20', 'поиск тревог из общей строки; «Нашли ошибку?» и «Сверить на аппарате» внизу режимов и тревог; этот список изменений'],
@@ -399,7 +412,7 @@ const CHANGES = [
   ['1.4–1.7', 'транспортные и неонатальные аппараты, ВЧО в симуляторе'],
   ['1.0', 'выбор «тип → марка → модель», класс аппарата и сложность режима'],
 ];
-const APP_VER = 'v1.22', REPO = 'https://github.com/SmirnovIV1/IVL';
+const APP_VER = 'v1.23', REPO = 'https://github.com/SmirnovIV1/IVL';
 function checksFor(d, kinds, m) { const ids = [d.id, HIDE[d.id]].filter(Boolean); return CHECKS.filter(c => ids.includes(c.dev) && kinds.includes(c.k) && (!c.m || (m && c.m.test(m.en)))); }
 function photoHint(c, m) {
   if (c.photo) return c.photo;
@@ -526,7 +539,7 @@ function viewHelp() {
     ['Assisted breath', 'Вспомогательный вдох: принудительный вдох, начатый пациентом'],
     ['Spontaneous breath', 'Спонтанный вдох: пациент и начинает, и заканчивает вдох'],
     ['Trigger', 'Триггер — то, что начинает вдох (по времени, потоку, давлению)'],
-    ['Cycle', 'Переключение на выдох (по времени, объёму, потоку, давлению)'],
+    ['Cycle', 'Переключение на выдох (по времени, объёму, потоку, давлению). На кривых — ▼ над давлением: жёлтый — выдох начал пациент (поток упал до порога ETS), серый — аппарат (по времени или объёму)'],
     ['Limit', 'Предел (ограничение): ограничивает параметр, но не прекращает вдох'],
     ['Set-point / Dual / Bio-variable / Servo', 'По уставке / двойное / биовариабельное / серво (пропорциональное)'],
     ['Adaptive / Optimal / Intelligent', 'Адаптивное / оптимальное / интеллектуальное'],
@@ -571,7 +584,7 @@ function viewHelp() {
   <h3>Офлайн-версия для iPhone</h3>
   <p>Ссылка на claude.ai без сети не открывается. Для работы в операционной без сети есть офлайн-версия: тот же справочник, выложенный на обычный сайт (например, бесплатный GitHub Pages) и установленный на экран «Домой».</p>
   <ul class="tips"><li>Откройте адрес офлайн-версии в Safari при наличии сети.</li><li>Поделиться → «На экран „Домой“» → Добавить.</li><li>Запустите с иконки один раз при наличии сети — приложение сохранится в памяти телефона и дальше работает без сети.</li><li>Когда выходит новая версия, при запуске с сетью внизу появится кнопка «Обновить».</li></ul>
-  <p class="empty"><span id="pwa-ver">офлайн-версия 41c92ee0f6</span></p>
+  <p class="empty"><span id="pwa-ver">офлайн-версия 310b205e5e</span></p>
   <details class="hx"><summary><h3>Что сверить у постели (${CHECKS.length})</h3></summary><p>Места, где класс режима, русская подпись или тревога выведены по описанию в руководстве, а не прямо из него. Те же пункты — свёрнуто внизу карточки режима и раздела тревог. Проверили на аппарате — напишите через «Нашли ошибку?».</p>${[...new Set(CHECKS.map(c => c.dev))].map(id => { const d = devById(id); if (!d) return ''; return `<div class="dr"><b>${esc(MERGED[id] || d.name)}</b><span>${CHECKS.filter(c => c.dev === id).map(c => `<i>${esc(CHECK_K[c.k])}:</i> ${esc(c.t)}${c.test ? ` <i>Проверка:</i> ${esc(c.test)}` : ''} <i>Фото:</i> ${esc(photoHint(c, c.m ? {en: c.m.source.split('|')[0].replace(/[\\^$()]/g, '')} : null))}.`).join('<br>')}</span></div>`; }).join('')}</details>
   <details class="hx"><summary><h3>Что нового</h3></summary><ul class="tips">${CHANGES.map(([v, t]) => `<li><b>${esc(v)}</b> — ${esc(t)}</li>`).join('')}</ul></details>
   <h3>Источники</h3><ul class="tips">
@@ -739,7 +752,7 @@ function viewCmp() {
   <h3>Кривые</h3>
   <div class="simctl"><label class="opt"><input type="checkbox" data-cmpsim="active" ${C.active ? 'checked' : ''}>Пациент дышит сам</label><label class="opt"><input type="checkbox" data-cmpsim="stiff" ${C.stiff ? 'checked' : ''}>Лёгкие жёстче с 7-й секунды</label>${C.active ? `<label class="opt"><input type="checkbox" data-cmpsim="zoom" ${C.zoom ? 'checked' : ''}>Лупа: начало вдоха пациента</label>` : ''}</div>
   <div class="c2">${svg(A, sa)}${svg(B, sb)}</div>
-  <div class="legend"><span><i style="background:var(--red)"></i>принудительные вдохи</span><span><i style="background:var(--blue)"></i>спонтанные вдохи</span><span><i style="background:var(--amber);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>вдох запустил пациент</span></div>
+  <div class="legend"><span><i style="background:var(--red)"></i>принудительные вдохи</span><span><i style="background:var(--blue)"></i>спонтанные вдохи</span><span><i style="background:var(--amber);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>вдох запустил пациент</span>${CYC_LEG}</div>
   <h3>Как работает</h3>
   <div class="c2"><div><span class="cab">A</span> <b>${esc(A.m.en)}</b><p>${esc(A.m.how)}</p></div><div><span class="cab">B</span> <b>${esc(B.m.en)}</b><p>${esc(B.m.how)}</p></div></div>
   <h3>Настройки</h3><p class="lead" style="margin-bottom:6px">Строки выровнены по смыслу параметра. Жёлтым — параметр есть только в одном из режимов.</p>
@@ -863,6 +876,7 @@ function viewLive() {
   <div class="chips">${LV_MODES.map(x => `<button class="chip" data-lvm="${x.id}" aria-pressed="${x.id === M.id}">${esc(x.name)}</button>`).join('')}</div>
   <div class="lvgrid" id="lvout">
     <div class="lvstick"><div class="lvmini"></div><div class="scope"><svg class="lvsvg" role="img" aria-label="Кривые давления, потока и объёма"></svg></div></div>
+    <div class="legend lvleg"><span><i style="background:var(--red)"></i>принудительные</span><span><i style="background:var(--blue)"></i>спонтанные</span><span><i style="background:var(--amber);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>вдох запустил пациент</span>${CYC_LEG}</div>
     <div class="lvmon"></div>
     <div class="lvpanel"><div class="lbl">Аппарат · ${esc(M.tag)}${M.m && M.m.bi ? ' (двухуровневый)' : ''}</div>${M.use.map(sl).join('')}
       <div class="lbl" style="margin-top:14px">Пациент</div>
@@ -1011,7 +1025,7 @@ function viewAs() {
     const table = `<div class="scroll"><table class="stack"><thead><tr><th>Аппарат</th>${cs.map(c => `<th>${esc(CONCEPTS[c].name)}</th>`).join('')}</tr></thead><tbody>${devs.map(d => `<tr><td class="sc" data-l="Аппарат">${esc(devCol(d))}</td>${cs.map(c => { const s = new Set(); d.modes.forEach(m => m.set.forEach(x => { if (x.c === c) s.add(sname(x)); })); return `<td data-l="${esc(CONCEPTS[c].name)}">${s.size ? esc([...s].join(', ')) : '—'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
     return `<section class="tool" id="as-${a.id}"><h3>${esc(a.name)}</h3><div class="names">${esc(a.en)}</div>
       <div class="scope"><svg data-sim='${esc(JSON.stringify(a.sim))}' role="img" aria-label="Кривые: ${esc(a.name)}"></svg></div>
-      <div class="legend"><span><i style="background:var(--red)"></i>принудительные</span><span><i style="background:var(--blue)"></i>спонтанные</span><span><svg class="tri" viewBox="0 0 12 10"><path d="M6 1 11 9H1z" fill="var(--amber)"/></svg>триггер от пациента</span><span><svg class="tri" viewBox="0 0 12 10"><path d="M6 1 11 9H1z" fill="none" stroke="var(--amber)" stroke-width="1.5"/></svg>ложный триггер</span><span><i style="background:var(--amber);opacity:.5"></i>усилие пациента</span></div>
+      <div class="legend"><span><i style="background:var(--red)"></i>принудительные</span><span><i style="background:var(--blue)"></i>спонтанные</span><span><svg class="tri" viewBox="0 0 12 10"><path d="M6 1 11 9H1z" fill="var(--amber)"/></svg>триггер от пациента</span><span><svg class="tri" viewBox="0 0 12 10"><path d="M6 1 11 9H1z" fill="none" stroke="var(--amber)" stroke-width="1.5"/></svg>ложный триггер</span>${CYC_LEG}<span><i style="background:var(--amber);opacity:.5"></i>усилие пациента</span></div>
       <h4>Как узнать</h4><ul class="tips">${a.see.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <h4>Почему</h4><ul class="tips">${a.why.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
       <h4>Что делать</h4><ul class="tips">${a.fix.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -1284,7 +1298,7 @@ render();
 // офлайн: service worker кэширует приложение после первого открытия.
 // Плашка «Обновить» — только если новый service worker другой версии, чем загруженная страница.
 if ('serviceWorker' in navigator) {
-  const PAGE_VER = 'ivl-41c92ee0f6';
+  const PAGE_VER = 'ivl-310b205e5e';
   navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => { r.update(); }).catch(() => {});
   navigator.serviceWorker.addEventListener('message', e => {
     const v = e.data && e.data.ver; if (!v || v === PAGE_VER) return;
