@@ -1,5 +1,5 @@
 // Режимы ИВЛ — service worker. Версия меняется при каждой сборке.
-const VER = 'ivl-310b205e5e';
+const VER = 'ivl-0dbef543bd';
 const CORE = ["./", "./index.html", "./data.js", "./ge.js", "./more.js", "./ge2.js", "./medtronic.js", "./hamilton.js", "./draeger.js", "./mindray.js", "./maquet.js", "./transport.js", "./neo.js", "./neo2.js", "./alarms.js", "./checks.js", "./tiers.js", "./tools.js", "./sim.js", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener('install', e => {
   // ?v= обходит кэш CDN GitHub Pages (до 10 мин); страница должна быть той же сборки, иначе установка откладывается
