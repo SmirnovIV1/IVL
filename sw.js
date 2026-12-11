@@ -1,5 +1,5 @@
 // Режимы ИВЛ — service worker. Версия меняется при каждой сборке.
-const VER = 'ivl-0dbef543bd';
+const VER = 'ivl-9cf77d8931';
 const CORE = ["./", "./index.html", "./data.js", "./ge.js", "./more.js", "./ge2.js", "./medtronic.js", "./hamilton.js", "./draeger.js", "./mindray.js", "./maquet.js", "./transport.js", "./neo.js", "./neo2.js", "./alarms.js", "./checks.js", "./tiers.js", "./tools.js", "./sim.js", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener('install', e => {
   // ?v= обходит кэш CDN GitHub Pages (до 10 мин); страница должна быть той же сборки, иначе установка откладывается
@@ -11,7 +11,7 @@ self.addEventListener('install', e => {
   }))).catch(err => { caches.delete(VER); throw err; }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ivl-') && k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ivl-') && k !== VER && k !== 'ivl-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('message', e => { if (e.data === 'ver' && e.source) e.source.postMessage({ver: VER}); });
 self.addEventListener('fetch', e => {
