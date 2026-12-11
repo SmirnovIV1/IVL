@@ -60,7 +60,15 @@ const AESPIRE7100_MODES = [
 // ---------- GE Carestation 620 / 650 / 650c ----------
 // User's Reference Manual 2076152-001 (англ.): тот же набор режимов и правила, что у Aisys CS2 (VG: от PEEP+2 до Pmax−5, ±3 за вдох;
 // Pmax обрывает вдох; CPAP + PSV с минимальной частотой; PSVPro с резервом SIMV PCV).
-const CS620_MODES = AISYS_MODES.map(m => Object.assign({}, m, {src: 'Carestation 620/650 User\'s Reference Manual, гл. 11 «Ventilation modes»; подписи — как у Aisys CS2 (рус.)'}));
+const CS620_MANUAL = 'Carestation 620/650 User\'s Reference Manual, гл. 11 «Ventilation modes»';
+const CS620_MODES = AISYS_MODES.map(m => {
+  if (m.id !== 'PCVVG') return {...m, src: CS620_MANUAL + '; подписи — как у Aisys CS2 (рус.)'};
+  return {
+    ...m,
+    set: m.set.map(s => s.c === 'ie' ? {...s, ru: 'I:E'} : s),
+    src: CS620_MANUAL + '; кнопки основного экрана (TV, ЧД, I:E, ПДКВ, Рмакс) сверены по фото из заявки #2',
+  };
+});
 
 // ---------- GE 9100c / 9100c NXT ----------
 const G91 = {
